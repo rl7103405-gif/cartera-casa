@@ -249,6 +249,12 @@ service cloud.firestore {
     match /casa_stocksOps/{documento=**} {
       allow read, write: if esCasa();
     }
+    // tramos de rendimiento de las cuentas de interes (5-dic-2026): la casa pasa a la base,
+    // que lee y escribe esta coleccion como las demas carteras (igual que zoe_rendimientos).
+    // Desplegar ANTES de publicar la casa armada desde la base: sin esta regla la carga entera falla.
+    match /casa_rendimientos/{documento=**} {
+      allow read, write: if esCasa();
+    }
 
 
     // ===============================================================

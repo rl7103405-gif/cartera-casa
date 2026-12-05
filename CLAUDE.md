@@ -121,3 +121,11 @@ Igual que en `mi-cartera` (su CLAUDE.md, sección "Deudas con tarjeta"): las tar
 - Cuentas en AUD/USD/EUR/CNY que la persona agrega en Perfil, en `<NS>/cuentasX` (aparte de saldos). Un gasto o ingreso en otra moneda guarda `monto` YA EN PESOS al tipo del día + `montoOrig/moneda/tc/tcFecha`; los totales de siempre no cambian. Una cuenta `x_` nunca va en `plan.deltas`: va en `plan.fx`; la reversa al borrar sale del documento del servidor (`reversaX`). Tipo de cambio de Frankfurter una vez al día, solo si hay cuentas en otra moneda, en `<NS>/mercado.fx`. Las reglas (`cartera-casa/firestore.rules`) exigen que crear o borrar un movimiento `x_` mueva el saldo de esa cuenta en la misma operación: **desplegarlas antes de publicar**.
 - Detalle completo, reglas que no se rompen y pruebas: `mi-cartera/CLAUDE.md`, sección "Cuentas en otra moneda".
 - Propio de esta copia: altas, transferencias, saldo y alta de cuenta piden quién captura (`registradoPor`); `guardarSaldoX` y `agregarCuentaX` dejan rastro en `casa_ajustes` con el saldo LEÍDO DEL SERVIDOR (`plan.fx.auditoria`). Como no hay `movBorrar`, txDinero lee cada doc de `plan.borrar` para la reversa. `casa/mercado` es nuevo y queda fuera del todo o nada de la copia local. Los ingresos `x_` de papá cuentan en `cuentaPapa` (su `monto` ya está en pesos). Prueba propia: `pruebas-sin-senal/casa/test-monedas-casa.mjs`.
+
+## Desde el 5-dic-2026: la casa corre la base de Mi Cartera
+
+`index.html` ya NO se edita aquí: lo escribe `Desktop\CARTERA\copias\armar.mjs casa` desde `mi-cartera\index.html` con `CFG.casa`
+(quién registra con Roberto, Elita, Natalia y Mamá; la cuenta de papá; metas con merge). Un cambio en la base llega a la casa volviendo a
+correr `armar.mjs casa`. Detalle completo en `mi-cartera\CLAUDE.local.md`, sección "Fundview Casa corre la base". Las reglas siguen viviendo y
+desplegándose solo desde aquí; la base lee `casa_rendimientos`, así que **las reglas van ANTES que la app**. Pruebas:
+`pruebas-sin-senal\casa\papa\e2e-casa-base.mjs` y `e2e-papa.mjs` contra la casa armada.
