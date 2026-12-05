@@ -5647,20 +5647,46 @@ function renderPapa() {
     ? '<div class="item-meta" style="margin-top:6px;color:var(--red)">alguien cambió el monto a '+fmt(state.aporteMensual)+' desde una versión vieja de la app. Aquí manda lo guardado en perfil: si ese es el bueno, guárdenlo ahí, y recarguen la app en los tres teléfonos.</div>'
     : '';
   const liga='<div style="text-align:right"><button type="button" class="papa-liga" onclick="showPage(\'papa\')">ver la pestaña papá ›</button></div>';
-  let meta, dado, n, ajuste='';
-  if(c){
-    meta=c.leToca; dado=c.dado; n=c.n;
-    if(c.arrastre>0.004) ajuste='cuota '+fmt(c.cuota)+' − '+fmt(c.arrastre)+' que dio de más antes';
-    else if(c.arrastre<-0.004) ajuste='cuota '+fmt(c.cuota)+' + '+fmt(-c.arrastre)+' que faltó antes';
-  } else {
-    const vig=montoVigente(); meta=vig!==null?vig:0;   // sin monto: cae al mensaje "no hay un monto acordado"
-    const r=recibidoEnMes(hoy.getFullYear(),hoy.getMonth()); dado=r.dado; n=r.n;
+  // Inicio sale de libroPapa, la MISMA cuenta de la pestaña papá (5-dic-2026): un depósito cubre
+  // primero el mes más viejo sin cubrir. Antes salía de cuentaPapa por FECHA del depósito, y un pago
+  // de noviembre hecho en diciembre se veía como "lo que aportó papá en diciembre".
+  const L=c?libroPapa():null;
+  if(L){
+    const M=L.mes, notas=[];
+    const debeTxt=L.debe>0.004
+      ? '<div class="item-meta" id="papa-inicio-debe" style="margin-top:6px;color:var(--red)">además falta '+fmt(L.debe)+
+        (L.mesesDebe.length?(' de '+escapeHtml(listaMeses(L.mesesDebe))):' de meses pasados')+'</div>'
+      : '';
+    const delAdelanto=M.aplic.filter(a=>a.tipo==='adelanto').reduce((s,a)=>s+Math.round(a.monto*100),0)/100;
+    if(delAdelanto>0) notas.push('incluye '+fmt(delAdelanto)+' que dio de más antes');
+    L.depositos.filter(d=>d.k===L.actual&&d.repartos.some(r=>r.k!==L.actual)).forEach(d=>{
+      const fuera=d.repartos.filter(r=>r.k!==L.actual), parteC=fuera.reduce((s,r)=>s+Math.round(r.monto*100),0);
+      notas.push(fmt(parteC/100)+' del depósito del '+fechaPapa(d.ms)+' cubrió '+listaMeses(fuera.map(r=>r.k)));
+    });
+    const nAct=L.depositos.filter(d=>d.k===L.actual).length;
+    const detalle=nAct?(txtDepositos(nAct)+' en '+mesTxt):('sin depósitos de papá en '+mesTxt);
+    if(M.cuota<=0){
+      el.innerHTML='<div class="item-meta">'+escapeHtml(mesTxt)+': este mes no le toca nada'+(L.aFavor>0.004?(' · '+fmt(L.aFavor)+' a favor, se descuenta de '+escapeHtml(nombreMes(L.mesSig))):'')+'</div>'+
+        debeTxt+'<div style="text-align:right">'+btn+'</div>'+liga+aviso;
+      return;
+    }
+    const pct=M.cubierto/M.cuota*100, pctTxt=pct.toFixed(1).replace(/\.0$/,'')+'%';
+    const sub = M.falta>0.004
+      ? ('lleva '+pctTxt+' · faltan '+fmt(M.falta)+' · quedan '+diasRest+(diasRest===1?' día':' días')+' de '+mesTxt)
+      : ('completo · 100%'+(L.aFavor>0.004?(' · '+fmt(L.aFavor)+' de más, se descuenta de '+nombreMes(L.mesSig)):''));
+    el.innerHTML=
+      '<div class="resumen-bar"><div class="bar-header"><span class="bar-label">'+escapeHtml(mesTxt)+'</span>'+
+        '<span><span class="bar-amt" id="papa-inicio-cifra" style="color:var(--accent-dark)">'+fmt(M.cubierto)+' / '+fmt(M.cuota)+' · '+Math.round(pct)+'%</span>'+btn+'</span></div>'+
+      '<div class="bar-track" style="height:6px"><div class="bar-fill" style="width:'+Math.max(0,Math.min(100,pct)).toFixed(1)+'%"></div></div>'+
+      '<div class="item-meta" style="margin-top:4px">'+escapeHtml([sub,...notas,detalle].filter(Boolean).join(' · '))+'</div></div>'+debeTxt+liga+aviso;
+    return;
   }
+  // sin historial de montos: lo de antes, por fecha (no hay meses que repartir)
+  const vig=montoVigente(), meta=vig!==null?vig:0;   // sin monto: cae al mensaje "no hay un monto acordado"
+  const r=recibidoEnMes(hoy.getFullYear(),hoy.getMonth()), dado=r.dado, n=r.n;
   const detalle=n?(txtDepositos(n)+' en '+mesTxt):('sin depósitos de papá en '+mesTxt);
   if(meta<=0){
-    el.innerHTML=(c
-      ? '<div class="item-meta">'+escapeHtml(mesTxt)+': este mes no le toca nada ('+escapeHtml(ajuste||('cuota '+fmt(c.cuota)))+')'+(dado>0?(' · ya dio '+fmt(dado)+', se pasa a favor del mes siguiente'):'')+'</div>'
-      : '<div class="empty-state">no hay un monto acordado — define cuánto toca al mes</div>')+
+    el.innerHTML='<div class="empty-state">no hay un monto acordado — define cuánto toca al mes</div>'+
       '<div style="text-align:right">'+btn+'</div>'+liga+aviso;
     return;
   }
@@ -5668,12 +5694,12 @@ function renderPapa() {
   const pctTxt=pct.toFixed(1).replace(/\.0$/,'')+'%';
   const sub = falta>0
     ? ('lleva '+pctTxt+' · faltan '+fmt(falta)+' · quedan '+diasRest+(diasRest===1?' día':' días')+' de '+mesTxt)
-    : (dado>meta ? ('completo · '+pctTxt+' · '+fmt(dado-meta)+' de más'+(c?', se descuenta del mes que sigue':'')) : 'completo · 100%');
+    : (dado>meta ? ('completo · '+pctTxt+' · '+fmt(dado-meta)+' de más') : 'completo · 100%');
   el.innerHTML=
     '<div class="resumen-bar"><div class="bar-header"><span class="bar-label">'+escapeHtml(mesTxt)+'</span>'+
       '<span><span class="bar-amt" style="color:var(--accent-dark)">'+fmt(dado)+' / '+fmt(meta)+' · '+pct.toFixed(0)+'%</span>'+btn+'</span></div>'+
     '<div class="bar-track" style="height:6px"><div class="bar-fill" style="width:'+Math.max(0,Math.min(100,pct)).toFixed(1)+'%"></div></div>'+
-    '<div class="item-meta" style="margin-top:4px">'+escapeHtml([sub,ajuste,detalle].filter(Boolean).join(' · '))+'</div></div>'+liga+aviso;
+    '<div class="item-meta" style="margin-top:4px">'+escapeHtml([sub,detalle].filter(Boolean).join(' · '))+'</div></div>'+liga+aviso;
 }
 // Deudas: tarjeta DERIVADA de solo lectura (no es una persona de casa/personas ni entra al
 // balance total: se arregla con los depósitos de papá del mes que sigue)
