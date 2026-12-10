@@ -625,6 +625,77 @@ button.deuda-tj:last-child{border-bottom:none}button.deuda-tj>.dtj-txt{display:b
 .proy-ini[hidden]{display:none}
 .proy-ini-t{display:block;min-width:0}.proy-ini-t>span{display:block}
 .proy-ini-chev{font-size:20px;color:var(--muted);flex-shrink:0}
+/* (10-dic-2026, junta con Georgette) gestor de deudas: misma estructura que Valori+, con los tokens de Fundview. Telefono: todo apilado
+   (resumen, estrategia y gestion, tus deudas, proyecciones); desde 720 px una columna principal y una lateral */
+#gd-title{scroll-margin-top:120px}
+.gd{margin-bottom:24px}
+.gd[hidden]{display:none}
+.gd-banda{background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--r);padding:16px;margin-bottom:14px;text-align:center;box-shadow:var(--sombra)}
+.gd-lbl{font-size:13px;color:var(--muted)}
+.gd-gran{font-size:32px;font-weight:650;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;margin:2px 0 10px;overflow-wrap:anywhere}
+.gd-mitades{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--border2);padding-top:10px}
+.gd-cap,.gd-int{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.gd-cap{color:var(--accent)}.gd-int{color:var(--red-txt)}
+.gd-nota{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.45;overflow-wrap:anywhere}
+.gd-sub{font-size:15px;font-weight:650;margin:4px 0 10px}
+.gd-main>.gd-sub{margin-top:18px}.gd-main>.gd-sub:first-child{margin-top:0}
+.gd-lado>.panel,.gd-main>.panel{margin-bottom:12px}
+.gd-est-ops{display:grid;gap:8px}
+.gd-est-op{display:block;width:100%;text-align:left;font:inherit;color:var(--text);background:var(--bg3);border:1.5px solid var(--border2);border-radius:var(--rs);padding:10px 12px;cursor:pointer;min-height:44px}
+.gd-est-op[aria-checked="true"]{border-color:var(--accent);background:var(--g2)}
+.gd-est-op[disabled]{cursor:default;opacity:.6}
+.gd-est-nom{display:block;font-weight:650;font-size:14px}
+.gd-est-des{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4}
+.gd-hecho{font-size:13px;line-height:1.45;margin-top:10px}
+.gd-extra .field{margin-bottom:4px}
+.gd-nom-x{overflow-wrap:anywhere}
+.gd-gestion{background:var(--bg3)}
+.gd-dl{margin:0}.gd-dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:0.5px solid var(--border)}
+.gd-dl>div:last-child{border-bottom:none}
+.gd-dl dt{font-size:13px;color:var(--muted);min-width:0}.gd-dl dd{margin:0;font-weight:600;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
+#gd-tasa,#gd-cuentas{white-space:nowrap;overflow-wrap:normal}
+.gd-tabla{padding:4px 14px}
+.gd-fila{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:10px 0;border-bottom:0.5px solid var(--border)}
+.gd-fila.gd-cab{display:none}
+.gd-nom{grid-column:1/-1;display:block;min-width:0}.gd-nom>.gd-nom-x{display:block}
+.gd-b{display:block}
+.gd-nom-x{font-weight:600;font-size:14px}
+.gd-tipo{display:block;font-size:12px;color:var(--muted);line-height:1.4}
+.gd-c{min-width:0}
+.gd-k{display:block;font-size:11px;color:var(--muted)}
+.gd-v{display:block;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.gd-v-in{display:flex;align-items:center;gap:4px}
+.gd-in{width:100%;max-width:120px;min-height:44px;padding:6px 8px;font:inherit;font-size:14px;color:var(--text);background:var(--bg2s);border:1px solid var(--border2);border-radius:8px}
+.gd-in[disabled]{opacity:.6}
+.gd-pct{color:var(--muted)}
+.gd-pie{font-size:13px;color:var(--muted);padding:10px 0 6px}
+.gd-proy{padding:12px 14px}
+.gd-proy-tit{font-size:14px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.gd-proy-tit .gd-proy-est{font-weight:400;color:var(--muted)}
+.gd-tab-wrap{overflow-x:auto;margin-top:8px}
+.gd-tab-wrap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gd-tab{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.gd-tab th,.gd-tab td{padding:6px 4px;text-align:right;border-bottom:0.5px solid var(--border);vertical-align:top;white-space:nowrap}
+.gd-tab th:first-child{text-align:left;font-weight:500}
+.gd-tab thead th{font-weight:500;color:var(--muted);font-size:11px;text-align:right}
+.gd-tab thead th:first-child{text-align:left}
+.gd-tab .gd-r{color:var(--red-txt)}
+.gd-tab .gd-ini{display:none}
+.gd-tab .gd-in{width:64px;max-width:64px;min-height:44px;padding:4px 6px;font-size:12px;text-align:right}
+.gd-tab th,.gd-tab td{padding-left:3px;padding-right:3px}
+.gd-libera{display:block;font-size:11px;line-height:1.25;color:var(--muted);margin-top:2px;white-space:normal;max-width:84px;margin-left:auto}
+.gd-ok{display:inline-flex;vertical-align:-2px;color:var(--accent)}
+.gd-hecho-fila th,.gd-hecho-fila td{color:var(--muted)}
+.gd-mas{display:block;width:100%;margin-top:8px;min-height:44px;font:inherit;font-size:13px;color:var(--accent);background:none;border:1px dashed var(--border2);border-radius:var(--rs);cursor:pointer}
+@media (min-width:720px){
+  .gd-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"main lado";gap:16px;align-items:start}
+  .gd-main{grid-area:main;min-width:0}.gd-lado{grid-area:lado;min-width:0}
+  .gd-fila{grid-template-columns:minmax(0,2.2fr) 1fr 1fr 1fr .7fr;align-items:center}
+  .gd-fila.gd-cab{display:grid;font-size:11px;color:var(--muted);padding:8px 0}
+  .gd-nom{grid-column:auto}
+  .gd-k{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .gd-tab .gd-ini{display:table-cell}
+  .gd-tab{font-size:13px}
+}
 #res-recortar .rc-resto{border-top:1px solid var(--border2);margin-top:4px}#res-recortar .rc-resto .item-cat{font-weight:650}
 #res-recortar .debes-amt{font-weight:600;color:var(--red-txt);white-space:nowrap;font-variant-numeric:tabular-nums}
 .rc-nota{margin-top:8px}
@@ -2755,6 +2826,9 @@ html[data-tema='grafito'] #cal-filtro .type-opt.active>span{color:#14171a}
 <div class="page" id="page-deudas">
   <!-- (28-nov-2026, auditoria por aparato) desde 720 px dos columnas: lo que debes, tarjetas y prestamos a un lado; personas y
        registrar al otro. En el telefono .deu-lado no cuenta (display:contents) y `order` deja el orden de siempre -->
+  <!-- (10-dic-2026) gestor de deudas (lo pinta renderGestor; solo sale con alguna deuda) -->
+  <div class="section-title mt" id="gd-title" tabindex="-1" hidden>gestor de deudas</div>
+  <section class="gd" id="gestor-deudas" aria-labelledby="gd-title" hidden></section>
   <div class="mt deu-grid">
     <div class="deu-lado deu-cuentas">
     <div class="grand-total-deuda">
@@ -7607,6 +7681,8 @@ let ajustesPersonaAbierto = null, subDeudaEdit = null, personaGOcupado = false;
 window.abrirAjustesPersona = function(key, ev) { if (ev) ev.stopPropagation(); ajustesPersonaAbierto = ajustesPersonaAbierto === key ? null : key; renderDeudas(); const d = document.getElementById('d-' + key); if (d) d.classList.add('open'); };
 // (18-nov-2026) prestamos, creditos y la tasa de una persona: en Fundview esperan los terminos que los mencionen (armar.mjs --creditos)
 const CON_CREDITOS = !CFG.multi || CFG.creditos === true;
+// (10-dic-2026, revision) el gestor de deudas guarda tasa y pago minimo de las tarjetas: datos nuevos que en Fundview esperan a los terminos (armar.mjs --gestor)
+const CON_GESTOR = !CFG.multi || CFG.gestor === true;
 function ajustesPersonaHTML(key, p) {
   const k = escapeHtml(key), t = saneaTasa(p.tasa), gs = state.clasif.gruposPersona, g = grupoDe(p);
   if (!CON_CREDITOS) return '<div class="g-ajustes" onclick="event.stopPropagation()">'
@@ -8207,7 +8283,7 @@ let state = {
   // fondo de la universidad: dinero APARTADO dentro de las cuentas reales (ver saneaFondo)
   fondo:{saldosPorCuenta:{}, movs:[]},
   // perfil para el estandar personalizado (vacio = estandar generico, no bloquea nada)
-  perfil:{alDia:'', anoNac:null, vivienda:'', dependientes:0, ingresoBase:null, nombre:'', foto:'', notasInversion:'', fondoTab:false, limiteMes:null, limitesCat:[]},
+  perfil:{alDia:'', anoNac:null, vivienda:'', dependientes:0, ingresoBase:null, nombre:'', foto:'', notasInversion:'', fondoTab:false, limiteMes:null, limitesCat:[], planDeudas:null},
   personas:JSON.parse(JSON.stringify(PERSONAS_DEFAULT)),
   metas:{fecha:META_FECHA_DEF, items:[]},
   gastos:[], ingresos:[], transferencias:[], snapshots:[]
@@ -8562,6 +8638,8 @@ async function loadFromFirebase() {
         nombre:(typeof pf.nombre==='string')?pf.nombre.slice(0,40):'',
         // (25-nov-2026, decision de Beto) los numeros del retiro, en la cuenta para verse en todos los aparatos (antes solo en el telefono)
         retiro:saneaRetiro(pf.retiro),
+        // (10-dic-2026) el gestor de deudas: estrategia, lo que pones de mas y tasa y pago minimo de cada tarjeta
+        planDeudas:CON_GESTOR?saneaPlanDeudas(pf.planDeudas):null,
         // solo se acepta un dataURL jpeg/png generado por la propia app
         // el tablero de inversiones: solo cuenta si esta guardado como true (lista blanca)
         dashboard: pf.dashboard === true,
@@ -8878,6 +8956,8 @@ function suscribirEnVivo() {
   unsubs.push(onSnapshot(doc(db,NS,'perfil'), {includeMetadataChanges:true}, snap=>{
     if(!datosCargados||snap.metadata.fromCache||snap.metadata.hasPendingWrites) return;
     try { aplicarRetiroRemoto(snap.exists()?((snap.data()||{}).retiro):null); } catch(e) { console.error('snapshot retiro',e); }
+    // (10-dic-2026) el plan del gestor de deudas que cambio otro aparato (no mientras este guarda el suyo)
+    if(CON_GESTOR) try { const pd=saneaPlanDeudas(snap.exists()?((snap.data()||{}).planDeudas):null); if(!gdVuelo&&JSON.stringify(pd)!==JSON.stringify((state.perfil&&state.perfil.planDeudas)||null)){ state.perfil={...state.perfil,planDeudas:pd}; renderGestor(); } } catch(e) { console.error('snapshot plan de deudas',e); }
   }, err=>{ console.error('onSnapshot perfil',err); }));
   unsubs.push(onSnapshot(doc(db,NS,'metasFondos'), {includeMetadataChanges:true}, snap=>{
     if(!datosCargados||snap.metadata.fromCache||snap.metadata.hasPendingWrites) return;
@@ -9081,6 +9161,125 @@ function proyectarMes(d, mes) {
   return {mes, comprometido: comp, comprometidoTot, tarjetas, fijo, ajustable, ingreso, mesesProm: mp, total, queda: ingreso === null ? null : proyR2(ingreso - total)};
 }
 // </proyeccion-puras>
+// <plan-deudas-puras> (10-dic-2026, junta con Georgette: el gestor de deudas como el de Valori+). Funciones puras: test-plan-deudas.mjs
+// las corre en Node. Es una CORRIDA: no mueve dinero ni escribe pagos. Cada deuda: {id, nombre, tipo, saldo, tasa (% anual),
+// pago (minimo al mes; 0 = sin pago), pagadoMes (lo que ya pagaste este mes, solo para la palomita), fija (pago fijo que no
+// baja de saldo: compras a meses)}. Interes de cada mes = saldo al empezar x tasa/12 (como Valori+; el banco usa saldo
+// promedio diario: es estimado). La estrategia ordena; lo que se libera al terminar una deuda pasa a la siguiente del orden
+// sin dejar los minimos de las demas. Tope de 600 meses.
+const PD_TOPE = 600;
+const pdR2 = v => Math.round(v * 100) / 100;
+function pdMesSuma(mes, n) {
+  const [y, m] = String(mes).split('-').map(Number);
+  const t = y * 12 + (m - 1) + n;
+  return Math.floor(t / 12) + '-' + String(t % 12 + 1).padStart(2, '0');
+}
+function pdTasaPonderada(deudas) {
+  let s = 0, p = 0;
+  for (const d of deudas) { const v = Number(d.saldo) || 0; if (v > 0) { s += v; p += v * (Number(d.tasa) || 0); } }
+  return s > 0 ? p / s : 0;
+}
+function pdOrden(deudas, estrategia) {
+  const l = deudas.slice();
+  if (estrategia === 'avalancha')
+    l.sort((a, b) => (Number(b.tasa) || 0) - (Number(a.tasa) || 0) || (Number(a.saldo) || 0) - (Number(b.saldo) || 0) || String(a.id).localeCompare(String(b.id)));
+  else
+    l.sort((a, b) => (Number(a.saldo) || 0) - (Number(b.saldo) || 0) || (Number(b.tasa) || 0) - (Number(a.tasa) || 0) || String(a.id).localeCompare(String(b.id)));
+  return l.map(d => d.id);
+}
+// opts: {estrategia, extra (al mes, global), extras:{id:{'AAAA-MM':monto}}, mes ('AAAA-MM' de hoy)}
+function simularDeudas(deudasIn, opts) {
+  const o = opts || {};
+  const estrategia = o.estrategia === 'avalancha' ? 'avalancha' : 'bola';
+  const extra = Math.max(0, Number(o.extra) || 0);
+  const extras = o.extras && typeof o.extras === 'object' ? o.extras : {};
+  const mes0 = String(o.mes || '');
+  const deudas = (deudasIn || []).filter(d => d && d.id && (Number(d.saldo) || 0) > 0.005).map(d => ({
+    id: String(d.id), nombre: String(d.nombre || ''), tipo: d.tipo || '', saldo: pdR2(Number(d.saldo)),
+    tasa: Math.max(0, Number(d.tasa) || 0), pago: Math.max(0, Number(d.pago) || 0), pagadoMes: Math.max(0, Number(d.pagadoMes) || 0)
+  }));
+  const orden = pdOrden(deudas, estrategia);
+  const porId = {}; deudas.forEach(d => { porId[d.id] = d; });
+  const R = {};
+  for (const d of deudas) R[d.id] = {id: d.id, nombre: d.nombre, tipo: d.tipo, saldo: d.saldo, tasa: d.tasa, pago: d.pago,
+    filas: [], intereses: 0, pagado: 0, libre: null, meses: null, noBaja: false};
+  const s = {}; deudas.forEach(d => { s[d.id] = d.saldo; });
+  // el presupuesto del mes: los minimos de TODAS (lo de una deuda que se termina se libera) mas lo que pones de mas
+  const base = pdR2(deudas.reduce((a, d) => a + d.pago, 0));
+  // una deuda que crece sin freno se corta cuando pasa de 10 veces lo que debias: no se le siguen sumando filas ni interes
+  const cortada = {};
+  const vivas = () => orden.filter(id => s[id] > 0.005 && !cortada[id]);
+  const ultimoExtraMes = (() => { let u = ''; for (const id in extras) for (const m in (extras[id] || {})) if ((Number(extras[id][m]) || 0) > 0 && m > u) u = m; return u; })();
+  let i = 0, mesesTot = 0, ultima = null;
+  for (; i < PD_TOPE; i++) {
+    const v = vivas();
+    if (!v.length) break;
+    const mes = pdMesSuma(mes0, i);
+    // la palomita: si este mes ya pagaste una deuda COMPLETA (su minimo, o algo si no tiene pago fijo), su fila de este mes es lo real y
+    // no entra a la corrida del mes. Si pagaste solo una parte del minimo, la fila va normal con su interes y este mes le falta el resto
+    const hecho = {}, parcial = {};
+    if (i === 0) for (const id of v) {
+      const d = porId[id];
+      if (d.pagadoMes > 0 && (d.pago > 0 ? d.pagadoMes >= d.pago : true)) hecho[id] = true;
+      else if (d.pagadoMes > 0) parcial[id] = true;
+    }
+    let bolsa = base + extra;
+    for (const id in hecho) bolsa -= Math.min(porId[id].pago, bolsa);
+    for (const id in parcial) bolsa -= Math.min(porId[id].pagadoMes, bolsa);   // lo que ya salio de tu presupuesto
+    const fila = {};
+    for (const id of v) {
+      if (hecho[id]) { const p = porId[id].pagadoMes; fila[id] = {mes, ini: pdR2(s[id] + p), interes: null, pago: pdR2(p), adic: 0, fin: s[id], hecho: true}; continue; }
+      const interes = pdR2(s[id] * porId[id].tasa / 1200);
+      fila[id] = {mes, ini: s[id], interes, pago: 0, adic: 0, fin: pdR2(s[id] + interes)};
+    }
+    // los minimos
+    for (const id of v) {
+      if (hecho[id]) continue;
+      const f = fila[id], minMes = parcial[id] ? porId[id].pago - porId[id].pagadoMes : porId[id].pago, p = Math.min(minMes, f.fin, Math.max(0, bolsa));
+      f.pago = pdR2(p); f.fin = pdR2(f.fin - p); bolsa -= p;
+    }
+    // lo que pones de mas en una deuda en un mes (fuera del presupuesto)
+    for (const id of v) {
+      if (hecho[id]) continue;
+      const e = Math.max(0, Number(extras[id] && extras[id][mes]) || 0);
+      if (e > 0) { const f = fila[id], p = Math.min(e, f.fin); f.adic = pdR2(f.adic + p); f.fin = pdR2(f.fin - p); }
+    }
+    // lo que sobra (lo liberado + lo de mas al mes) va a la primera del orden y, si la termina, a la siguiente
+    for (const id of v) {
+      if (bolsa <= 0.005) break;
+      if (hecho[id]) continue;
+      const f = fila[id]; if (f.fin <= 0.005) continue;
+      const p = Math.min(bolsa, f.fin); f.adic = pdR2(f.adic + p); f.fin = pdR2(f.fin - p); bolsa -= p;
+    }
+    let movio = false;
+    for (const id of v) {
+      const f = fila[id]; R[id].filas.push(f);
+      if (!f.hecho) { R[id].intereses = pdR2(R[id].intereses + f.interes); R[id].pagado = pdR2(R[id].pagado + f.pago + f.adic); }
+      if (f.hecho || f.pago + f.adic > 0.005) movio = true;
+      s[id] = f.fin <= 0.005 ? 0 : f.fin;
+      if (s[id] === 0) { R[id].libre = mes; R[id].meses = i + 1; ultima = id; }
+      else if (s[id] > porId[id].saldo * 10) cortada[id] = true;
+    }
+    mesesTot = i + 1;
+    // nada se mueve y no hay nada de mas por venir: la corrida no llega a esas deudas
+    if (!movio && !(ultimoExtraMes > mes)) { i++; break; }
+  }
+  const sinProy = orden.filter(id => s[id] > 0.005);
+  for (const id of sinProy) {
+    const fs = R[id].filas; const crece = fs.length > 1 && fs[fs.length - 1].fin >= fs[0].ini;   // con pago igual al interes, no baja
+    R[id].noBaja = !!cortada[id] || (porId[id].pago > 0 && crece);
+  }
+  const capital = pdR2(deudas.reduce((a, d) => a + d.saldo, 0));
+  const intereses = pdR2(deudas.reduce((a, d) => a + (sinProy.includes(d.id) ? 0 : R[d.id].intereses), 0));
+  return {
+    estrategia, orden, deudas: orden.map(id => R[id]),
+    cuentas: deudas.length, capital, tasa: pdTasaPonderada(deudas), pagoMensual: base,
+    intereses, gran: pdR2(capital + intereses),
+    libre: sinProy.length ? null : (ultima ? R[ultima].libre : null), meses: sinProy.length ? null : mesesTot,
+    ultima: sinProy.length ? null : (ultima ? R[ultima].nombre : null), sinProy
+  };
+}
+// </plan-deudas-puras>
 // ── CUENTAS EN OTRA MONEDA (20-oct-2026, sesion 0 del plan) ──────────────────────
 // Cuentas que la persona agrega sola (nombre, moneda, tipo), como en Revolut. Viven en
 // <NS>/cuentasX, APARTE de saldos: una version vieja de la app no las conoce y no las pisa.
@@ -15362,7 +15561,8 @@ const montoCopia=mv=>mv.moneda&&mv.moneda!=='MXN'&&Number.isFinite(mv.montoOrig)
 function metaCambio(c) {
   const mv=c.mov&&typeof c.mov==='object'?c.mov:{}, pv=c.previo&&typeof c.previo==='object'?c.previo:{};
   const f=v=>c.moneda?fmtX(nFin(v),c.moneda):fmt(nFin(v));
-  if(c.clase==='cuenta'){ const al=altaDeCuenta(c); if(al) return [al.tarjeta&&al.corte?'con corte el '+al.corte:'', 'no mueve dinero']; return [c.nota||'', 'no mueve dinero']; }
+  // (10-dic-2026, revision) la nota de una cuenta trae montos escritos ("pago mínimo $600.00 → $700.00"): en privado se tapan al leer; las tasas en % se quedan
+  if(c.clase==='cuenta'){ const al=altaDeCuenta(c); if(al) return [al.tarjeta&&al.corte?'con corte el '+al.corte:'', 'no mueve dinero']; return [modoPrivado?String(c.nota||'').replace(/\$[\d,]+(\.\d+)?/g,fmt(0)):(c.nota||''), 'no mueve dinero']; }
   // (23-nov-2026) quitar o regresar a una persona y cerrar o reabrir un prestamo: no movieron ninguna cuenta
   if(c.t==='ajuste'&&c.clase==='persona'&&(c.razon==='quitada'||c.razon==='regresada')){
     const v=c.razon==='quitada'?nFin(c.antes):nFin(c.despues);
@@ -16547,6 +16747,7 @@ window.registrarDeuda = async function() {
 
 function renderDeudas() {
   if (CASA) { try { renderPapaDeuda(); } catch(e) { console.error('papa deuda', e); } }
+  try { gdMontar(); renderGestor(); } catch(e) { console.error('gestor de deudas', e); }   // (10-dic-2026)
   pintarSubcatsDeuda();
   try { pintarAMano(); } catch(e) { console.error('a mano',e); }   // (7-dic-2026) lo que se debe pudo cambiar en otro aparato
   try { renderCreditos(); } catch(e) { console.error('creditos',e); }
@@ -18601,6 +18802,16 @@ const AYUDA_BASE = [
   {id:'proyeccion', g:'ver', p:'¿Cuánto voy a gastar el mes que viene?', donde:'Resumen', ir:'proyeccion', boton:'ir a lo que viene',
     r:['En el Resumen y en una línea de Inicio: lo que ya tienes comprometido el mes que viene (suscripciones, préstamos y compras a meses) y, con tu promedio de tres meses, tus gastos fijos y lo que se puede ajustar. Ves hasta tres meses adelante.', 'Lo comprometido es exacto; lo demás es una estimación. Tu tarjeta sale aparte y no se suma: lo que compraste con ella ya está en tus promedios.'],
     claves:'proyeccion proyectar proximo siguiente futuro comprometido gastare'},
+  // (10-dic-2026, junta con Georgette) el gestor de deudas: hechos, nunca 'te conviene'
+  {id:'gestor-deudas', g:'ver', p:'¿En qué mes termino de pagar lo que debo?', donde:'Deudas', ir:'gestor', boton:'ir al gestor de deudas', soloGestor:true,
+    r:['Cuando tienes deudas, arriba de Deudas está el gestor: junta tus tarjetas, préstamos, compras a meses y lo que le debes a otras personas, y dice cuánto vas a terminar pagando con intereses y en qué mes quedas libre.', 'En tus tarjetas escribe la tasa y el pago mínimo de tu estado de cuenta. Si pones algo de más al mes, te dice cuánto antes terminas. Es una estimación: nada se paga ni se registra solo.'],
+    claves:'gestor libre terminar termino terminare liquidar acabar minimo'},
+  {id:'bola-nieve', g:'ver', p:'¿Qué es la bola de nieve?', donde:'Deudas', ir:'gestorEst', boton:'ir a la estrategia de pago', soloGestor:true,
+    r:['Es una forma de ordenar tus deudas: pagas primero la más chica y, cuando la terminas, lo que pagabas en ella pasa a la siguiente, sin dejar los pagos de las demás. Ves deudas terminadas más rápido.', 'En el gestor de deudas (arriba de Deudas, cuando tienes deudas) eliges entre «Bola de nieve» y «Avalancha»; debajo te dice cuánto pagarías de intereses con la otra.'],
+    claves:'bola nieve chica pequena primero orden estrategia'},
+  {id:'avalancha', g:'ver', p:'¿Qué es la avalancha?', donde:'Deudas', ir:'gestorEst', boton:'ir a la estrategia de pago', soloGestor:true,
+    r:['Es ordenar tus deudas por su tasa: pagas primero la que cobra más intereses y, al terminarla, lo que pagabas en ella pasa a la siguiente. Así se pagan menos intereses.', 'En el gestor de deudas (arriba de Deudas, cuando tienes deudas) eliges entre «Bola de nieve» y «Avalancha»; debajo te dice cuánto pagarías de intereses con la otra.'],
+    claves:'avalancha tasa alta cara primero orden estrategia'},
   {id:'dos-pct', g:'ver', p:'¿Por qué salen dos porcentajes de lo que debo?', donde:'Resumen', ir:'salud', boton:'ir a mi salud financiera',
     r:['En el Resumen, lo que debes suma todo: tarjetas, compras a meses, préstamos y personas. Tu salud financiera y tu manejo del dinero miden lo que debes sin el saldo de tus tarjetas, porque una tarjeta se usa y se paga cada mes; por eso sale otro porcentaje.', 'Los dos son ciertos: el de tu salud financiera dice cuál es cuál.'],
     claves:'porcentaje porcentajes dos distinto diferente debo'},
@@ -18694,6 +18905,11 @@ function ayudaSinCreditos() {
   for (let i = AYUDA_BASE.length - 1; i >= 0; i--) if (AYUDA_BASE[i].soloCreditos) AYUDA_BASE.splice(i, 1);
   ayIndice = null;
 }
+// (10-dic-2026) sin el gestor prendido (Fundview sin CFG.gestor) sus tres respuestas no se ofrecen
+function ayudaSinGestor() {
+  for (let i = AYUDA_BASE.length - 1; i >= 0; i--) if (AYUDA_BASE[i].soloGestor) AYUDA_BASE.splice(i, 1);
+  ayIndice = null;
+}
 function ayudaSinSms() {
   for (let i = AYUDA_BASE.length - 1; i >= 0; i--) {
     const e = AYUDA_BASE[i];
@@ -18746,6 +18962,10 @@ const AYUDA_DIRECTAS = [[/^(?!.*\b(tarjeta\w*|credito\w*|banco\w*|cajita\w*|fond
   [/^(?=.*\b(anot|registr|apunt)\w*\b)(?=.*\bgastos?\b)(?=.*\b(mes que viene|proximo mes|siguiente mes|mes siguiente)\b)/, 'gasto'],
   // (10-dic-2026) lo que viene: no si se quiere anotar algo o poner un limite (eso es otra respuesta)
   [/^(?!.*\b(anot\w*|registr\w*|agreg\w*|limite\w*|tope|meta\w*|corte)\b)(?=.*\b(mes que viene|proximo mes|siguiente mes|mes siguiente|proyeccion\w*|lo que viene)\b)(?=.*\b(gast\w*|pag\w*|sale\w*|salir|cuanto|comprometid\w*|viene|proyeccion\w*)\b)/, 'proyeccion'],
+  // (10-dic-2026) el gestor de deudas y sus dos estrategias (preguntar QUE ES; 'cual me conviene' es consejo y escala antes)
+  [/\bbola de nieve\b/, 'bola-nieve'],
+  [/\bavalancha\b/, 'avalancha'],
+  [/\bgestor\b.*\bdeuda\w*|\b(cuando|en que mes)\b.*\b(termin\w*|acab\w*|liquid\w*|quedo libre|salgo)\b.*\b(deuda\w*|debo)\b|\bquedo libre de (mis )?deudas\b|\b(tasa|pago minimo)\b.*\b(de|en) (mi |la )?tarjeta\b.*\b(pong\w*|escrib\w*|anot\w*|cambi\w*|donde)\b|\b(pong\w*|escrib\w*|anot\w*|cambi\w*|donde)\b.*\b(tasa|pago minimo)\b.*\btarjeta\b/, 'gestor-deudas'],
   // (24-nov-2026, Marcela) quitar a una persona (no un movimiento suyo), la razon de un saldo y la calificacion del perfil
   [/^(?!.*\b(movimiento\w*|gasto\w*|pago\w*|prestamo\w*|credito\w*|cuenta|cuentas|tarjeta\w*|meta\w*|categoria\w*)\b)(?=.*\b(quit|borr|elimin|sac)\w*\b)(?=.*\b(persona|personas|deudor\w*)\b)|^(?!.*\b(movimiento\w*|gasto\w*|pago\w*|prestamo\w*|credito\w*)\b).*\b(quit|borr|elimin)\w* a (mi |una |un )?(hermano|hermana|mama|papa|amigo|amiga|primo|prima|tio|tia|hijo|hija|vecino|vecina|novio|novia|esposo|esposa|jefe)\b|\b(quit|borr|elimin|sac)\w* a \w+ de (mis |las |la lista de )?deudas\b/, 'quitar-persona'],
   [/^(?!.*\b(gasto|ingreso|movimiento)\w*\b)(?=.*\b(razon|razones|motivo)\b)(?=.*\b(saldo|saldos|pide|pregunta)\b)/, 'razon-saldo'],
@@ -18928,6 +19148,9 @@ const AYUDA_IR = {
   resumen: () => { showPage('resumen', true); return ayEl('res-periodo-toggle'); },
   salud: () => { showPage('resumen', true); return ayEl('res-salud'); },
   proyeccion: () => { showPage('resumen', true); proyOffset = 1; refrescar(renderViene); return ayEl('res-proyeccion'); },
+  // (10-dic-2026) sin deudas el gestor no sale: se señala Deudas
+  gestor: () => { showPage('deudas', true); const g = ayEl('gestor-deudas'); return g && !g.hidden ? g : ayEl('creditos-title'); },
+  gestorEst: () => { showPage('deudas', true); const g = ayEl('gestor-deudas'), e = g && !g.hidden && g.querySelector('.gd-est'); return e || (g && !g.hidden ? g : ayEl('creditos-title')); },
   manejo: () => { ayPerfil(); return ayEl('score-panel'); },
   razon: () => { showPage('inicio', true); const d = ayAbrir(ayEl('manuales-btn')); return ayEl('saldos-razon') || d; },
   // (24-nov-2026) abre la tarjeta de la primera persona (como tocarla) y señala su boton; no lo aprieta. Sin personas, el panel de Deudas
@@ -19021,6 +19244,7 @@ if (CFG.multi) {
   if (pl && hueco && tabs) {
     if (!fvSmsActivo()) ayudaSinSms();
     if (!CON_CREDITOS) ayudaSinCreditos();
+    if (!CON_GESTOR) ayudaSinGestor();
     hueco.after(pl.content.cloneNode(true));
     const b = document.createElement('button'); b.type = 'button'; b.className = 'stab'; b.id = 'ptab-ayuda'; b.textContent = 'ayuda';
     b.addEventListener('click', () => perfilSub('ayuda')); tabs.appendChild(b);
@@ -22891,6 +23115,378 @@ function datosDebes() {
   return {tarjetas, tdc, mesesFalta, aPersonas, personas, creditos, credTot, teDeben, teDebenTot:teDeben.reduce((s,p)=>s+p.monto,0), total, resto:(T.tuyo||0)-total,
     seguro:!!T.listo&&datosCargados&&!cargaDesdeCache, bolsaPend:!!T.bolsaPend};
 }
+// ── GESTOR DE DEUDAS (10-dic-2026, junta con Georgette; plan del 9-dic, parte 2) ──
+// Arriba de Deudas, como el de Valori+: el gran total (lo que debes + los intereses que faltan), tus deudas, la estrategia (bola de
+// nieve o avalancha), lo que pones de mas al mes, el resumen de gestion y la corrida mes a mes de cada deuda. La corrida sale de
+// simularDeudas (<plan-deudas-puras>) y NO mueve dinero ni escribe pagos. Reglas que no se rompen: (1) una sola cuenta: el saldo de
+// cada deuda es el de datosDebes (tarjetas, compras a meses por cargar, prestamos y creditos, personas a las que debes), asi que lo
+// que debes del gestor es lo mismo que dicen Deudas, el Resumen y la linea roja de Inicio; (2) lo unico que se guarda es
+// <NS>/perfil.planDeudas = {estrategia, extra, extras:{<id>:{'AAAA-MM':monto}}, tdc:{<tarjeta>:{tasa, minimo}}}, en una transaccion
+// sobre lo del servidor y sin señal NO se escribe (nunca queda en cola); (3) cambiar la tasa o el pago minimo de una tarjeta deja
+// constancia en el registro de cambios en la misma transaccion. Tasa y minimo de la tarjeta viven en el perfil (no en <NS>/cuentas):
+// las carteras sin cuentas configurables (Roberto, Zoe) no tienen ese documento, y una version vieja que guarda "tus cuentas fijas"
+// reescribe el documento entero y los borraria
+const GD_EST = ['bola', 'avalancha'];
+const GD_ID = /^(tj|cr|ms|p):[^\u0000-\u001f]{1,80}$/;
+const GD_MES = /^\d{4}-(0[1-9]|1[0-2])$/;
+const GD_MAX_IDS = 30, GD_MAX_MESES = 120;
+// al guardar: fuera lo de deudas que ya no existen y los meses que ya pasaron (no entran a la corrida). Devuelve null si aun
+// asi no cabe: se dice y no se guarda, en vez de perder un pago de mas sin aviso.
+function gdPodar(p, vivos, mes) {
+  const o = {...(p || {})};
+  if (o.extras && typeof o.extras === 'object') {
+    const e = {};
+    Object.keys(o.extras).forEach(id => {
+      if (vivos && !vivos.has(id)) return;
+      const m = o.extras[id] || {}, mm = {};
+      Object.keys(m).forEach(k => { if (!mes || k >= mes) mm[k] = m[k]; });
+      if (Object.keys(mm).length) e[id] = mm;
+    });
+    if (Object.keys(e).length > GD_MAX_IDS || Object.values(e).some(m => Object.keys(m).length > GD_MAX_MESES)) return null;
+    if (Object.keys(e).length) o.extras = e; else delete o.extras;
+  }
+  return o;
+}
+function saneaPlanDeudas(x) {
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return null;
+  const o = {};
+  if (GD_EST.includes(x.estrategia)) o.estrategia = x.estrategia;
+  if (Number.isFinite(x.extra) && x.extra > 0 && x.extra <= 1e9) o.extra = c2(x.extra);
+  if (x.extras && typeof x.extras === 'object' && !Array.isArray(x.extras)) {
+    const e = {};
+    // topes (decision de Claude): 30 deudas por 120 meses; el documento del perfil no crece sin fin (unos 100 KB como mucho).
+    // Primero se filtra lo valido y DESPUES se recorta (pentester, 10-dic): si no, restos viejos o raros llenaban el tope y lo
+    // nuevo se perdia sin aviso. De los meses se quedan los mas nuevos. guardarPlanDeudas poda y avisa antes de llegar aqui.
+    let nIds = 0;
+    Object.keys(x.extras).forEach(id => {
+      if (nIds >= GD_MAX_IDS) return;
+      const m = x.extras[id];
+      if (!GD_ID.test(id) || !m || typeof m !== 'object' || Array.isArray(m)) return;
+      const ks = Object.keys(m).filter(k => { const v = m[k]; return GD_MES.test(k) && Number.isFinite(v) && v > 0 && v <= 1e9; }).sort().slice(-GD_MAX_MESES);
+      if (!ks.length) return;
+      const mm = {}; ks.forEach(k => { mm[k] = c2(m[k]); });
+      e[id] = mm; nIds++;
+    });
+    if (Object.keys(e).length) o.extras = e;
+  }
+  if (x.tdc && typeof x.tdc === 'object' && !Array.isArray(x.tdc)) {
+    const t = {};
+    ['tarjeta', 'tarjetaRev'].forEach(k => {
+      const v = x.tdc[k]; if (!v || typeof v !== 'object' || Array.isArray(v)) return;
+      const r = {};
+      if (Number.isFinite(v.tasa) && v.tasa >= 0 && v.tasa <= 200) r.tasa = Math.round(v.tasa * 100) / 100;
+      if (Number.isFinite(v.minimo) && v.minimo >= 0 && v.minimo <= 1e9) r.minimo = c2(v.minimo);
+      if (Object.keys(r).length) t[k] = r;
+    });
+    if (Object.keys(t).length) o.tdc = t;
+  }
+  return Object.keys(o).length ? o : null;
+}
+let gdPend = null;              // lo que se esta guardando: la corrida ya lo enseña; si no se guarda, se regresa a lo de la cuenta
+let gdVer = {};                 // cuantas filas se ven de cada deuda (en memoria)
+let gdRepintar = false;         // llego algo mientras se escribia en un campo del gestor: se repinta al salir del campo
+const gdPlan = () => gdPend || (state.perfil && state.perfil.planDeudas) || {};
+const gdMesTxt = ym => MESES[+ym.slice(5, 7) - 1].slice(0, 3) + ' ' + ym.slice(0, 4);
+const gdMesLargo = ym => MESES[+ym.slice(5, 7) - 1] + ' ' + ym.slice(0, 4);
+const gdMesesTxt = n => n + (n === 1 ? ' mes' : ' meses');
+function datosGestor() {
+  const pd = gdPlan(), hoy = hoyLocal(), mes = hoy.slice(0, 7), tdcCfg = pd.tdc || {};
+  const enMes = f => { try { return mesLocalDe(f) === mes; } catch (e) { return false; } };
+  const deudas = [];
+  // tarjetas: lo que debes hoy. datosDebes suma max(0, tarjeta 1 + tarjeta 2): un saldo a favor en una baja a la otra
+  const tjs = [['tarjeta', CORTE_TJ, state.tarjetaDeuda, state.tarjetaMovimientos], ['tarjetaRev', CORTE_TJREV, state.revTdcDeuda, state.revTdcMovs]]
+    .map(([k, corte, d, movs]) => ({k, corte, d: c2(Number(d) || 0), movs: Array.isArray(movs) ? movs : []}));
+  const neg = tjs.reduce((s, t) => s + Math.min(0, t.d), 0);
+  if (neg < 0) { const pos = tjs.filter(t => t.d > 0).sort((a, b) => b.d - a.d)[0]; if (pos) pos.d = c2(Math.max(0, pos.d + neg)); }
+  tjs.forEach(t => {
+    if (!(t.d > 0.005)) return;
+    const cf = tdcCfg[t.k] || {};
+    deudas.push({id: 'tj:' + t.k, nombre: CUENTAS[t.k] || 'tarjeta', tipo: 'tarjeta', k: t.k, saldo: t.d,
+      tasa: Number.isFinite(cf.tasa) ? cf.tasa : 0, pago: Number.isFinite(cf.minimo) ? cf.minimo : 0,
+      sinTasa: !Number.isFinite(cf.tasa), sinMin: !Number.isFinite(cf.minimo), dia: t.corte,
+      pagadoMes: c2(t.movs.filter(m => m && m.tipo === 'pago' && enMes(m.fecha)).reduce((s, m) => s + nFin(m.monto), 0))});
+  });
+  // compras a meses: lo que falta por cargar, una por compra, sin intereses aparte (si los traia, ya van en la mensualidad)
+  [['tarjeta', CORTE_TJ], ['tarjetaRev', CORTE_TJREV]].forEach(([k, corte]) => (mesesDe(k) || []).forEach(it => {
+    const e = mesesEstado(it, corte, hoy);
+    if (!(e.falta > 0.005)) return;
+    deudas.push({id: 'ms:' + it.id, nombre: (it.nota || 'compra') , tipo: 'meses', tarjeta: CUENTAS[k] || 'tarjeta', n: it.n, quedan: e.quedan,
+      saldo: e.falta, tasa: 0, pago: e.proxMonto > 0 ? e.proxMonto : it.mensualidad, dia: it.corte || corte, pagadoMes: 0});
+  }));
+  // prestamos y creditos: lo que debes (estadoCredito), con la tasa y el pago de su plan llevados a un mes
+  Object.keys(state.creditos || {}).forEach(id => {
+    const e = estadoCredito(id);
+    if (!e || e.error || !(e.debe > 0.005)) return;
+    const k = e.plan.k || 12, vivo = e.k < e.plan.n;
+    deudas.push({id: 'cr:' + id, nombre: e.c.nombre || 'préstamo', tipo: 'credito', cada: e.c.cada, saldo: e.debe,
+      tasa: e.cierre && e.cierre.tipo === 'falta' ? 0 : Math.max(0, Math.round(e.plan.r * k * 10000) / 100), pago: vivo ? c2(e.plan.A * k / 12) : 0, cierre: e.cierre ? e.cierre.tipo : '',
+      dia: e.prox ? +e.prox.slice(8, 10) : null,
+      pagadoMes: c2(pagosDeCredito(id).filter(g => enMes(g.fecha)).reduce((s, g) => s + nFin(g.monto), 0))});
+  });
+  // personas a las que debes (con su interes de hoy), sin pago propio: las alcanza lo que se libera
+  Object.entries(state.personas || {}).forEach(([key, p]) => {
+    if (!p || !Number.isFinite(p.saldo) || personaQuitada(p)) return;
+    const s = saldoP(p);
+    if (!(s < -0.005)) return;
+    const t = saneaTasa(p.tasa);
+    deudas.push({id: 'p:' + key, nombre: p.nombre || 'persona', tipo: 'persona', saldo: c2(-s), tasa: t ? (t.per === 'mes' ? t.pct * 12 : t.pct) : 0, pago: 0, dia: null,
+      pagadoMes: c2((p.movimientos || []).filter(m => m && m.tipo === 'pague' && enMes(m.fecha)).reduce((a, m) => a + nFin(m.monto), 0))});
+  });
+  return {deudas, mes, seguro: datosCargados && !cargaDesdeCache};
+}
+// lo de un plan que entra a la corrida
+const gdOpts = (pl, mes, est) => ({estrategia: est || pl.estrategia || 'bola', extra: pl.extra || 0, extras: pl.extras || {}, mes});
+function gdTipoTxt(d) {
+  if (d.tipo === 'tarjeta') return d.sinTasa || d.sinMin ? 'tarjeta de crédito · pon la tasa y el pago mínimo de tu estado de cuenta' : 'tarjeta de crédito · tasa y pago mínimo de tu estado de cuenta';
+  if (d.tipo === 'meses') return 'a meses en ' + escapeHtml(d.tarjeta) + ' · te faltan ' + d.quedan + ' de ' + d.n;
+  if (d.tipo === 'credito') return (d.cierre === 'falta' ? 'préstamo con sus pagos completos: te falta cerrarlo' : 'préstamo o crédito · su tasa y su pago se cambian en su tarjeta, abajo');
+  return 'persona · sin pago fijo: la alcanza lo que se libera';
+}
+function gdPct(v) { return (Math.round(v * 100) / 100).toLocaleString('es-MX', {maximumFractionDigits: 2}) + '%'; }
+let gdUltimoHtml = null;        // lo ultimo que se pinto: si no cambio, no se repinta (no se le quita el foco a un radio o un boton)
+function renderGestor(forzar) {
+  const sec = document.getElementById('gestor-deudas'), tit = document.getElementById('gd-title');
+  if (!sec) return;
+  if (!CON_GESTOR) { sec.hidden = true; if (tit) tit.hidden = true; return; }   // Fundview sin --gestor: ni se monta ni se pinta
+  // escribiendo en un campo del gestor: no se le borra lo que escribe; se repinta al salir
+  if (sec.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') { gdRepintar = true; return; }
+  gdRepintar = false;
+  const D = datosGestor();
+  if (!D.deudas.length) { sec.hidden = true; if (tit) tit.hidden = true; sec.innerHTML = ''; gdUltimoHtml = null; return; }
+  sec.hidden = false; if (tit) tit.hidden = false;
+  const pl = gdPlan(), est = pl.estrategia === 'avalancha' ? 'avalancha' : 'bola', otraEst = est === 'bola' ? 'avalancha' : 'bola';
+  const sim = simularDeudas(D.deudas, gdOpts(pl, D.mes, est));
+  const otra = simularDeudas(D.deudas, gdOpts(pl, D.mes, otraEst));
+  const sinExtra = pl.extra ? simularDeudas(D.deudas, {...gdOpts(pl, D.mes, est), extra: 0}) : null;
+  const porId = {}; D.deudas.forEach(d => { porId[d.id] = d; });
+  const nomEst = {bola: 'bola de nieve', avalancha: 'avalancha'};
+  const bloq = !D.seguro || modoPrivado ? ' disabled' : '';
+  const privado = !!modoPrivado;
+  let h = '';
+  // 1. el resumen: lo que vas a terminar pagando
+  h += '<div class="gd-banda">'
+    + '<div class="gd-lbl gd-t">lo que vas a terminar pagando</div>'
+    + '<div class="gd-gran" id="gd-gran" aria-live="polite">' + (sim.sinProy.length ? '—' : fmt(sim.gran)) + '</div>'
+    + (sim.sinProy.length ? '<div class="gd-nota gd-t">con estos pagos alguna deuda no se termina: abajo ves cuál</div>' : '')
+    + '<div class="gd-mitades"><div><div class="gd-lbl gd-t">lo que debes</div><div class="gd-cap" id="gd-cap">' + fmt(sim.capital) + '</div></div>'
+    + '<div><div class="gd-lbl gd-t">intereses por pagar</div><div class="gd-int" id="gd-int">' + (sim.sinProy.length ? '—' : fmt(sim.intereses)) + '</div></div></div>'
+    + '<div class="gd-nota gd-t">estimado desde hoy: el interés de cada mes es lo que debes por la tasa entre 12 (el banco lo calcula con tu saldo de cada día)</div>'
+    + (D.seguro ? '' : '<div class="gd-nota gd-t">copia local, sin confirmar: cuando vuelva la señal puedes cambiar la tasa, la estrategia y lo que pones de más</div>')
+    + '</div>';
+  h += '<div class="gd-grid">';
+  // 2. lateral: estrategia, si pones mas, resumen de gestion
+  const dif = c2(otra.intereses - sim.intereses);
+  let hecho;
+  if (sim.sinProy.length || otra.sinProy.length) hecho = '';
+  else if (Math.abs(dif) < 0.5 && otra.libre === sim.libre) hecho = 'con las dos pagas lo mismo de intereses y terminas en ' + gdMesLargo(sim.libre);
+  else if (Math.abs(dif) < 0.01) hecho = 'con ' + nomEst[otraEst] + ' terminarías en ' + gdMesLargo(otra.libre);
+  else hecho = 'con ' + nomEst[otraEst] + ' pagarías ' + fmt(Math.abs(dif)) + (dif < 0 ? ' menos' : ' más') + ' de intereses y terminarías en ' + gdMesLargo(otra.libre);
+  const primera = sim.deudas.find(d => d.filas.some(f => !f.hecho));
+  let efectoExtra = '';
+  if (sinExtra && !sim.sinProy.length && !sinExtra.sinProy.length && sinExtra.meses > sim.meses)
+    efectoExtra = 'con eso terminas ' + gdMesesTxt(sinExtra.meses - sim.meses) + ' antes, en ' + gdMesLargo(sim.libre) + ', y pagas ' + fmt(c2(sinExtra.intereses - sim.intereses)) + ' menos de intereses';
+  else if (sinExtra && !sim.sinProy.length && sinExtra.sinProy.length) efectoExtra = 'con eso todas tus deudas tienen fecha para terminar';
+  h += '<aside class="gd-lado">'
+    + '<div class="panel gd-est"><div class="gd-sub gd-t" id="gd-est-tit">estrategia de pago</div>'
+    + '<div class="gd-est-ops" role="radiogroup" aria-labelledby="gd-est-tit">'
+    + ['bola', 'avalancha'].map(e => '<button type="button" role="radio" class="gd-est-op" data-gd-est="' + e + '" aria-checked="' + (e === est) + '" tabindex="' + (e === est ? 0 : -1) + '"' + (D.seguro ? '' : ' disabled') + '>'
+      + '<span class="gd-est-nom gd-t">' + nomEst[e] + '</span><span class="gd-est-des gd-t">' + (e === 'bola' ? 'paga primero la deuda más chica: ves deudas terminadas más rápido' : 'paga primero la de tasa más alta: pagas menos intereses') + '</span></button>').join('')
+    + '</div>' + (hecho ? '<div class="gd-hecho gd-t" id="gd-hecho">' + hecho + '</div>' : '') + '</div>'
+    + '<div class="panel gd-extra"><div class="field"><label for="gd-extra" class="gd-t">si pones más al mes</label>'
+    + '<input type="number" id="gd-extra" min="0" step="0.01" inputmode="decimal" placeholder="' + (privado ? '•••' : 'ej. 1000') + '" value="' + (privado || !pl.extra ? '' : pl.extra) + '"' + bloq + '></div>'
+    + '<div class="gd-nota gd-t">' + (primera ? 'se suma a la primera del orden: ' : 'se suma a la primera deuda del orden') + '</div>' + (primera ? '<div class="gd-nota gd-nom-x">' + escapeHtml(primera.nombre) + '</div>' : '')
+    + (efectoExtra ? '<div class="gd-hecho gd-t" id="gd-efecto">' + efectoExtra + '</div>' : '') + '</div>'
+    + '<div class="panel gd-gestion"><div class="gd-sub gd-t">resumen de gestión</div><dl class="gd-dl">'
+    + '<div><dt><span class="gd-t gd-b">total de cuentas</span></dt><dd id="gd-cuentas">' + sim.cuentas + '</dd></div>'
+    + '<div><dt><span class="gd-t gd-b">total de saldo</span></dt><dd>' + fmt(sim.capital) + '</dd></div>'
+    + '<div><dt><span class="gd-t gd-b">tasa promedio (según lo que debes en cada una)</span></dt><dd id="gd-tasa">' + gdPct(sim.tasa) + '</dd></div>'
+    + '<div><dt><span class="gd-t gd-b">pago mensual de todas</span></dt><dd>' + fmt(sim.pagoMensual) + '</dd></div>'
+    + '<div><dt><span class="gd-t gd-b">quedas libre en</span></dt><dd id="gd-libre"><span class="gd-t gd-b">' + (sim.libre ? gdMesLargo(sim.libre) + ' (' + gdMesesTxt(sim.meses) + ')' : 'sin fecha con estos pagos') + '</span></dd></div>'
+    + '<div><dt><span class="gd-t gd-b">última deuda pagada</span></dt><dd id="gd-ultima">' + (sim.ultima ? escapeHtml(sim.ultima) : '<span class="gd-t gd-b">sin proyección</span>') + '</dd></div>'
+    + '</dl></div></aside>';
+  // 3. tus deudas
+  h += '<div class="gd-main"><div class="gd-sub gd-t">tus deudas</div><div class="panel gd-tabla">'
+    + '<div class="gd-fila gd-cab" aria-hidden="true">' + ['deuda', 'lo que debes', 'tasa al año', 'pago al mes', 'día'].map(t => '<div><div class="gd-t">' + t + '</div></div>').join('') + '</div>';
+  sim.deudas.forEach(r => {
+    const d = porId[r.id];
+    let tasa, pago;
+    if (d.tipo === 'tarjeta') {
+      const cf = (pl.tdc || {})[d.k] || {};
+      tasa = '<input type="number" class="gd-in" id="gd-tasa-' + d.k + '" data-gd="tasa" data-k="' + d.k + '" min="0" max="200" step="0.01" inputmode="decimal" placeholder="ej. 45" aria-label="tasa al año de ' + escapeHtml(d.nombre) + '" value="' + (Number.isFinite(cf.tasa) ? cf.tasa : '') + '"' + (D.seguro ? '' : ' disabled') + '><span class="gd-pct" aria-hidden="true">%</span>';
+      pago = '<input type="number" class="gd-in" id="gd-min-' + d.k + '" data-gd="minimo" data-k="' + d.k + '" min="0" step="0.01" inputmode="decimal" placeholder="' + (privado ? '•••' : 'ej. 600') + '" aria-label="pago mínimo de ' + escapeHtml(d.nombre) + '" value="' + (privado || !Number.isFinite(cf.minimo) ? '' : cf.minimo) + '"' + bloq + '>';
+    } else {
+      tasa = gdPct(d.tasa);
+      pago = d.pago > 0 ? fmt(d.pago) : '<span class="gd-t gd-b">sin pago</span>';
+    }
+    h += '<div class="gd-fila"><div class="gd-c gd-nom"><span class="gd-nom-x">' + escapeHtml(d.nombre) + '</span><span class="gd-tipo gd-t">' + gdTipoTxt(d) + '</span></div>'
+      + '<div class="gd-c"><span class="gd-k gd-t">lo que debes</span><span class="gd-v">' + fmt(d.saldo) + '</span></div>'
+      + '<div class="gd-c"><span class="gd-k gd-t">tasa al año</span><span class="gd-v' + (d.tipo === 'tarjeta' ? ' gd-v-in' : '') + '">' + tasa + '</span></div>'
+      + '<div class="gd-c"><span class="gd-k gd-t">pago al mes</span><span class="gd-v' + (d.tipo === 'tarjeta' ? ' gd-v-in' : '') + '">' + pago + '</span></div>'
+      + '<div class="gd-c"><span class="gd-k gd-t">día</span><span class="gd-v">' + (d.dia ? (d.tipo === 'tarjeta' || d.tipo === 'meses' ? 'corte el ' : 'el ') + d.dia : '—') + '</span></div></div>';
+  });
+  h += '<div class="gd-pie gd-t">' + sim.cuentas + (sim.cuentas === 1 ? ' deuda' : ' deudas') + ' · en total debes ' + fmt(sim.capital) + '</div></div>';
+  // 4. proyecciones detalladas
+  h += '<div class="gd-sub gd-t">proyecciones detalladas</div>';
+  sim.deudas.forEach(r => {
+    const d = porId[r.id], ver = gdVer[r.id] || 4, filas = r.filas.slice(0, ver), resto = r.filas.length - filas.length;
+    let estado;
+    if (r.libre) estado = 'libre en ' + gdMesesTxt(r.meses) + ' (' + gdMesLargo(r.libre) + ')';
+    else if (r.noBaja) estado = 'con ese pago esta deuda no baja nunca';
+    else estado = 'sin proyección: con estos pagos no le llega nada';
+    const sub = r.libre && d.pago === 0 ? 'sin pago propio: se paga con lo que se libera de las demás' : (d.tipo === 'tarjeta' && d.sinTasa ? 'sin tasa no se le cobran intereses en la corrida' : '');
+    h += '<div class="panel gd-proy" data-gd-deuda="' + escapeHtml(r.id) + '"><div class="gd-proy-tit"><span class="gd-nom-x">' + escapeHtml(d.nombre) + '</span><span class="gd-proy-est"> · ' + estado + '</span></div>'
+      + (sub ? '<div class="gd-nota gd-t">' + sub + '</div>' : '')
+      + '<div class="gd-tab-wrap" tabindex="0" role="region" aria-label="mes a mes de ' + escapeHtml(d.nombre) + '"><table class="gd-tab"><thead><tr><th scope="col" class="gd-t">mes</th><th scope="col" class="gd-ini gd-t">al inicio</th><th scope="col" class="gd-t">intereses</th><th scope="col" class="gd-t">pago</th><th scope="col" class="gd-t">adicional</th><th scope="col" class="gd-t">al final</th></tr></thead><tbody>';
+    filas.forEach(f => {
+      const mio = Number((((pl.extras || {})[r.id]) || {})[f.mes]) || 0, libera = c2(f.adic - mio);
+      h += '<tr' + (f.hecho ? ' class="gd-hecho-fila"' : '') + '><th scope="row" class="gd-t">' + gdMesTxt(f.mes)
+        + (f.hecho ? ' <span class="gd-ok" role="img" aria-label="ya pagaste este mes"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' : '') + '</th>'
+        + '<td class="gd-ini">' + fmt(f.ini) + '</td><td class="gd-r">' + (f.interes === null ? '—' : fmt(f.interes)) + '</td><td>' + fmt(f.pago) + '</td>'
+        + '<td>' + (f.hecho ? '—' : '<input type="number" class="gd-in gd-adic" data-gd="adic" data-id="' + escapeHtml(r.id) + '" data-mes="' + f.mes + '" min="0" step="0.01" inputmode="decimal" aria-label="pago adicional en ' + gdMesLargo(f.mes) + '" placeholder="' + (privado ? '•••' : '0') + '" value="' + (privado || !mio ? '' : mio) + '"' + bloq + '>'
+          + (libera > 0.005 ? '<span class="gd-libera gd-t">+' + fmt(libera) + ' de la estrategia</span>' : '')) + '</td>'
+        + '<td>' + fmt(f.fin) + '</td></tr>';
+    });
+    h += '</tbody></table></div>'
+      + (resto > 0 ? '<button type="button" class="gd-mas" data-gd-mas="' + escapeHtml(r.id) + '"><span class="gd-t gd-b">ver más meses (' + resto + (resto === 1 ? ' restante' : ' restantes') + ')</span></button>' : '')
+      + '</div>';
+  });
+  h += '</div></div>';
+  if (!forzar && h === gdUltimoHtml && sec.firstChild) return;
+  gdUltimoHtml = h;
+  sec.innerHTML = h;
+}
+// guarda un cambio del plan sobre lo que HAY en el servidor. `cambio(plan)` devuelve el plan nuevo. Sin señal o con la copia local no se
+// escribe (una transaccion no se encola); mientras se guarda, la corrida ya enseña lo nuevo
+let gdVuelo = false;            // hay algo guardandose o en la cola: el escucha del perfil no pisa el plan
+let gdCola = Promise.resolve(); // los cambios se encadenan: cada uno se aplica sobre lo que dejo el anterior (el del servidor)
+let gdLista = [];               // los cambios que faltan por guardar, para que lo que se enseña los junte todos
+const gdJuntar = base => gdLista.length ? gdLista.reduce((p, f) => { try { return f(p); } catch (e) { return p; } }, base) : null;
+function guardarPlanDeudas(cambio, tdcK) {
+  if (!CON_GESTOR) return Promise.resolve(false);
+  if (!datosCargados || cargaDesdeCache || navigator.onLine === false) { showToast('sin señal no se guarda: vuelve a intentarlo cuando regrese'); renderGestor(true); return Promise.resolve(false); }
+  const GD = datosGestor(), vivos = new Set(GD.deudas.map(x => x.id)), mesHoy = GD.mes;
+  const aplicar = p => { const r = gdPodar(cambio(JSON.parse(JSON.stringify(p))), vivos, mesHoy); if (!r) throw Object.assign(new Error('no caben'), {code: 'gd-no-caben'}); return saneaPlanDeudas(r) || {}; };
+  // lo que se enseña = lo de la cuenta con TODOS los cambios en cola (el de ahora al final)
+  const baseLocal = saneaPlanDeudas(state.perfil && state.perfil.planDeudas) || {};
+  try { aplicar(gdJuntar(baseLocal) || baseLocal); }
+  catch (e) { showToast('ya no caben más pagos de más: quita alguno de otra deuda o de otro mes'); renderGestor(true); return Promise.resolve(false); }
+  gdLista.push(aplicar); gdVuelo = true;
+  gdPend = gdJuntar(baseLocal);
+  renderGestor();
+  const mia = gdCola.then(() => gdEscribir(aplicar, tdcK));
+  gdCola = mia.catch(() => false);
+  return mia;
+}
+// guarda un cambio del plan sobre lo que HAY en el servidor (dentro de la transaccion)
+async function gdEscribir(aplicar, tdcK) {
+  try {
+    const ref = doc(db, NS, 'perfil'), cbRef = doc(db, NS, 'cambios');
+    const cbId = 'cb' + Date.now().toString(36) + '_gd' + Math.random().toString(36).slice(2, 5);   // fijo fuera de la transaccion: un reintento no duplica la constancia
+    const r = await Promise.race([runTransaction(db, async tx => {
+      const s = await tx.get(ref);
+      const cbS = CON_CAMBIOS && tdcK ? await tx.get(cbRef) : null;
+      const srv = saneaPlanDeudas(s.exists() ? (s.data() || {}).planDeudas : null) || {};
+      const nuevo = aplicar(srv);
+      tx.set(ref, {planDeudas: nuevo}, {mergeFields: ['planDeudas']});
+      let lista = null;
+      if (cbS) {
+        const a = (srv.tdc || {})[tdcK] || {}, b = (nuevo.tdc || {})[tdcK] || {}, partes = [];
+        const pv = v => Number.isFinite(v) ? v : null;
+        if (pv(a.tasa) !== pv(b.tasa)) partes.push('tasa ' + (pv(a.tasa) === null ? 'sin poner' : a.tasa + '%') + ' → ' + (pv(b.tasa) === null ? 'sin poner' : b.tasa + '%'));
+        if (pv(a.minimo) !== pv(b.minimo)) partes.push('pago mínimo ' + (pv(a.minimo) === null ? 'sin poner' : '$' + a.minimo.toFixed(2)) + ' → ' + (pv(b.minimo) === null ? 'sin poner' : '$' + b.minimo.toFixed(2)));
+        if (partes.length) {
+          lista = recortaCambios([{id: cbId, en: new Date().toISOString(), t: 'edicion', clase: 'cuenta', cuenta: tdcK, nota: partes.join(' · ')}], cbS.exists() ? cbS.data() : null);
+          tx.set(cbRef, {lista});
+        }
+      }
+      return {nuevo, lista};
+    }), new Promise((_, no) => setTimeout(() => no(new Error('tiempo agotado')), 15000))]);
+    state.perfil = {...state.perfil, planDeudas: Object.keys(r.nuevo).length ? r.nuevo : null};
+    if (r.lista) state.cambios = saneaCambios({lista: r.lista});
+    setSyncDot('ok');
+    return true;
+  } catch (e) {
+    console.error('plan de deudas', e && e.code);
+    showToast(e && e.code === 'gd-no-caben' ? 'ya no caben más pagos de más: quita alguno de otra deuda o de otro mes'
+      : e && e.message === 'tiempo agotado' ? 'no supe si se guardó: tu plan se pone al día solo cuando conteste el servidor'
+      : 'no se guardó: revisa tu señal e inténtalo otra vez');
+    return false;
+  } finally {
+    gdLista.shift();   // este cambio ya terminó (bien o mal); lo que sigue en cola se enseña sobre lo de la cuenta
+    gdPend = gdJuntar(saneaPlanDeudas(state.perfil && state.perfil.planDeudas) || {});
+    if (!gdLista.length) gdVuelo = false;
+    renderGestor();
+    if (tdcK) try { refrescar(renderMovimientos); } catch (e) {}
+  }
+}
+// un monto escrito: vacio o 0 = quitarlo; negativo, raro o enorme = no se acepta (se dice, no se guarda)
+function gdNum(v, max) {
+  const t = String(v || '').trim();
+  if (t === '') return {vacio: true};
+  const n = Number(t);
+  if (!Number.isFinite(n) || n < 0 || n > max) return {error: true};
+  return {n: Math.round(n * 100) / 100};
+}
+// un solo escucha para todo el gestor (se pinta con innerHTML): sin funciones globales nuevas
+function gdMontar() {
+  const sec = document.getElementById('gestor-deudas');
+  if (!sec || sec.dataset.listo || !CON_GESTOR) return;
+  sec.dataset.listo = '1';
+  sec.addEventListener('click', ev => {
+    const op = ev.target.closest('[data-gd-est]');
+    if (op && !op.disabled) {
+      const e = op.dataset.gdEst;
+      if (e === (gdPlan().estrategia || 'bola')) return;
+      guardarPlanDeudas(p => ({...p, estrategia: e})).then(() => { const b = document.querySelector('#gestor-deudas [data-gd-est="' + e + '"]'); if (b) b.focus(); });
+      return;
+    }
+    const mas = ev.target.closest('[data-gd-mas]');
+    if (mas) {
+      const id = mas.dataset.gdMas; gdVer[id] = (gdVer[id] || 4) + 12; renderGestor();
+      const card = [...document.querySelectorAll('#gestor-deudas .gd-proy')].find(c => c.dataset.gdDeuda === id);
+      const b = card && card.querySelector('[data-gd-mas]'); if (b) b.focus(); else if (card) { const t = card.querySelector('tbody tr:last-child th'); if (t) { t.tabIndex = -1; t.focus(); } }
+    }
+  });
+  // flechas en la estrategia (radiogroup)
+  sec.addEventListener('keydown', ev => {
+    const op = ev.target.closest('[data-gd-est]');
+    if (!op || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(ev.key)) return;
+    ev.preventDefault();
+    const otra = op.dataset.gdEst === 'bola' ? 'avalancha' : 'bola';
+    const b = sec.querySelector('[data-gd-est="' + otra + '"]'); if (b && !b.disabled) b.click();
+  });
+  sec.addEventListener('change', ev => {
+    const el = ev.target;
+    if (el.id === 'gd-extra') {
+      const v = gdNum(el.value, 1e9);
+      if (v.error) { showToast('escribe un monto válido'); return; }
+      guardarPlanDeudas(p => { const o = {...p}; if (v.vacio || !v.n) delete o.extra; else o.extra = v.n; return o; });
+      return;
+    }
+    const que = el.dataset && el.dataset.gd;
+    if (que === 'tasa' || que === 'minimo') {
+      const k = el.dataset.k, v = gdNum(el.value, que === 'tasa' ? 200 : 1e9);
+      if (v.error) { showToast(que === 'tasa' ? 'la tasa va de 0 a 200% al año' : 'escribe un monto válido'); return; }
+      guardarPlanDeudas(p => { const o = {...p, tdc: {...(p.tdc || {})}}; const t = {...(o.tdc[k] || {})};
+        if (v.vacio) delete t[que]; else t[que] = v.n;
+        if (Object.keys(t).length) o.tdc[k] = t; else delete o.tdc[k];
+        return o; }, k);
+      return;
+    }
+    if (que === 'adic') {
+      const id = el.dataset.id, mes = el.dataset.mes, v = gdNum(el.value, 1e9);
+      if (!GD_ID.test(id) || !GD_MES.test(mes)) return;
+      if (v.error) { showToast('escribe un monto válido'); return; }
+      guardarPlanDeudas(p => { const o = {...p, extras: {...(p.extras || {})}}; const m = {...(o.extras[id] || {})};
+        if (v.vacio || !v.n) delete m[mes]; else m[mes] = v.n;
+        if (Object.keys(m).length) o.extras[id] = m; else delete o.extras[id];
+        return o; });
+    }
+  });
+  // lo que llego mientras se escribia se pinta al salir del campo
+  sec.addEventListener('focusout', () => { setTimeout(() => { if (gdRepintar && !(sec.contains(document.activeElement) && document.activeElement.tagName === 'INPUT')) renderGestor(); }, 0); });
+}
+// ── fin GESTOR DE DEUDAS ──
 // ── LO QUE VIENE (10-dic-2026, la idea del papa; plan del 9-dic, parte 1) ──
 // Panel #res-proyeccion en el Resumen (arriba de "a donde se va tu ingreso") y una linea #inicio-proy en Inicio. Cero escrituras.
 // Lo que sale de proyectarMes (<proyeccion-puras>); aqui solo se junta lo de state y se pinta. Mes que se ve: proyOffset (1 = el que
