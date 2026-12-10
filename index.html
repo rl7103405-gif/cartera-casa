@@ -608,6 +608,23 @@ button.deuda-tj:last-child{border-bottom:none}button.deuda-tj>.dtj-txt{display:b
 .rc-cats{font-size:12px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
 .rc-val{display:flex;flex-direction:column;align-items:flex-end;font-size:14px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rc-val .item-meta{font-weight:400}
+/* (10-dic-2026) lo que viene: el mes que viene (panel del Resumen y linea de Inicio) */
+#res-proyeccion .proy-nav{margin-bottom:10px}
+#res-proyeccion .month-nav[disabled]{opacity:.35;cursor:default}
+#res-proyeccion .proy-total{padding:4px 0 12px}
+#res-proyeccion .proy-num{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;margin:2px 0 4px;letter-spacing:-0.01em}
+#res-proyeccion .proy-sec{border-top:1px solid var(--border2);padding-top:2px;margin-top:4px}
+#res-proyeccion .proy-cab .item-cat,#res-proyeccion .proy-cab .proy-m{font-weight:650}
+#res-proyeccion .item-row{gap:12px}#res-proyeccion .item-row>div:first-child{min-width:0;overflow-wrap:anywhere}
+#res-proyeccion .proy-m{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;flex-shrink:0}
+#res-proyeccion .proy-vacio,#res-proyeccion .proy-aviso{padding:8px 0}
+#res-proyeccion .proy-res{margin:8px 0 2px;font-size:14px;line-height:1.45}
+#res-proyeccion .proy-tdc{margin-top:12px;padding:10px 12px;border-radius:var(--rs);background:var(--bg3);font-size:13px;line-height:1.45}
+#res-proyeccion .proy-pie{margin-top:10px}
+.proy-ini{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:-10px 0 20px;min-height:48px;padding:10px 14px;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--rs);color:var(--text);font:inherit;font-size:14px;font-weight:500;text-align:left;cursor:pointer}
+.proy-ini[hidden]{display:none}
+.proy-ini-t{display:block;min-width:0}.proy-ini-t>span{display:block}
+.proy-ini-chev{font-size:20px;color:var(--muted);flex-shrink:0}
 #res-recortar .rc-resto{border-top:1px solid var(--border2);margin-top:4px}#res-recortar .rc-resto .item-cat{font-weight:650}
 #res-recortar .debes-amt{font-weight:600;color:var(--red-txt);white-space:nowrap;font-variant-numeric:tabular-nums}
 .rc-nota{margin-top:8px}
@@ -1998,6 +2015,8 @@ html[data-tema='grafito'] #cal-filtro .type-opt.active>span{color:#14171a}
   <!-- (30-oct-2026) el limite de gasto del mes: barra con el ritmo del mes; se edita en el perfil -->
   <div id="limite-panel" style="margin-bottom:4px"></div>
   <div class="panel" id="inicio-coach" style="margin-bottom:20px"><div class="item-meta">calculando...</div></div>
+  <!-- (10-dic-2026, la idea del papa) el mes que viene, en una linea: lleva al panel "lo que viene" del Resumen -->
+  <button type="button" class="proy-ini" id="inicio-proy" hidden onclick="irProyeccion()"></button>
 
 
   <!-- tarjetas de cuentas: las genericas las arma pintarTarjetasInicio() desde REG_CUENTAS; las de credito
@@ -2977,6 +2996,9 @@ html[data-tema='grafito'] #cal-filtro .type-opt.active>span{color:#14171a}
     </div>
     <div class="section-title" id="cierre-title">cierre del mes</div>
     <div class="panel" id="res-cierre" style="margin-bottom:16px"></div>
+    <!-- (10-dic-2026, la idea del papa) lo que viene el mes que viene: comprometido exacto + promedio. Solo lectura -->
+    <div class="section-title" id="proy-title" tabindex="-1">lo que viene</div>
+    <div class="panel" id="res-proyeccion" style="margin-bottom:16px"></div>
     <div class="section-title" id="recortar-title">¿a dónde se va tu ingreso?</div>
     <div class="panel" id="res-recortar" style="margin-bottom:16px"></div>
     <div class="section-title" id="debes-title">lo que debes</div>
@@ -8967,6 +8989,98 @@ function saneaMeses(raw) {
       creado: typeof it.creado === 'string' ? it.creado : '', ...(Number.isInteger(it.corte) && it.corte >= 1 && it.corte <= 31 ? {corte: it.corte} : {})}));
 }
 // </meses-puras>
+// <proyeccion-puras> LO QUE VIENE EL MES QUE VIENE (10-dic-2026, la idea del papa; plan del 9-dic, parte 1). Solo lectura: nada se
+// escribe. Lo COMPROMETIDO sale de lo anotado y es exacto: suscripciones activas, pagos de prestamos y creditos que caen ese mes y
+// mensualidades de compras a meses que entran en el corte de ese mes. Lo FIJO y lo que SE PUEDE AJUSTAR son el promedio de los
+// ultimos meses completos (estimado). Regla que no se rompe: NADA SE CUENTA DOS VECES. Un gasto ligado a una suscripcion (o con su
+// nombre en la nota, como susPagadaEn), a un credito o a una compra a meses no entra al promedio: ya va en lo comprometido. El pago
+// de la tarjeta va aparte y NO suma: lo que compraste con ella ya esta en tus promedios. Usa fechaPagoCredito (<g-puras>), tipoCatDe
+// (<g-puras>), mesesMesSuma, mesesCorteDe y mesesMonto (<meses-puras>). test-proyeccion.mjs corre los tres bloques en Node
+const PROY_MESES_PROM = 3, PROY_DIA_COMPLETO = 7, PROY_MAX = 3;
+const proyR2 = v => Math.round(v * 100) / 100;
+const proyNorm = x => String(x || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
+function proyMesesDif(a, b) { return (+b.slice(0, 4) - +a.slice(0, 4)) * 12 + (+b.slice(5, 7) - +a.slice(5, 7)); }
+// los meses completos que se promedian: los 3 anteriores al de hoy, desde el primero con datos. Un mes cuenta si el primer
+// movimiento anotado cae en su primera semana o antes (quien empezo el 20 de noviembre no tiene un noviembre completo)
+function proyMesesProm(hoy, primerDia) {
+  const out = [], act = String(hoy).slice(0, 7);
+  if (!primerDia) return out;
+  for (let i = PROY_MESES_PROM; i >= 1; i--) {
+    const ym = mesesMesSuma(act, -i);
+    if (primerDia <= ym + '-' + String(PROY_DIA_COMPLETO).padStart(2, '0')) out.push(ym);
+  }
+  return out;
+}
+// ¿este gasto ya va en lo comprometido? (ligado a una suscripcion, credito o compra a meses, o con el nombre COMPLETO de una
+// suscripcion en la nota, igual que susPagadaEn: errar hacia sacarlo del promedio es lo correcto, porque ya se cuenta arriba)
+function proyEsComprometido(g, subsRe) {
+  if (g.credito || g.suscripcion || g.meses) return true;
+  const n = proyNorm(g.nota);
+  return !!n && subsRe.some(re => re.test(n));
+}
+// d = {hoy, primerDia, tipos, gastos:[{mes, cat, consumo, credito, suscripcion, meses, nota}], ingresos:[{mes, monto}],
+//      subs:[{nombre, monto, dia, activa}], creditos:[{nombre, primero, cada, n, k, A, r, debe}],
+//      tarjetas:[{nombre, corte, proxCorte, deuda, meses:[compras]}]}
+// mes = 'AAAA-MM'. Devuelve {mes, comprometido:[...], comprometidoTot, tarjetas:[...], fijo, ajustable, ingreso, mesesProm, total, queda}
+// fijo/ajustable/ingreso = null si no hay meses completos para promediar (entonces total = solo lo comprometido)
+function proyectarMes(d, mes) {
+  const hoy = String(d.hoy), comp = [], tarjetas = [], pad = x => String(x).padStart(2, '0');
+  const ultDia = new Date(+mes.slice(0, 4), +mes.slice(5, 7), 0).getDate();
+  (d.subs || []).forEach(s => {
+    if (!s || s.activa === false || !(Number(s.monto) > 0)) return;
+    const dia = Math.min(Math.max(1, Math.round(Number(s.dia)) || 1), ultDia);   // el 31 en febrero cae el ultimo dia, como susDiaEn
+    comp.push({tipo: 'sus', nombre: String(s.nombre || ''), monto: proyR2(Number(s.monto)), fecha: mes + '-' + pad(dia)});
+  });
+  // cada pago que falta, en su fecha. Lo que se debe baja pago por pago (desde lo que se debe HOY): el ultimo pago es lo que queda
+  // mas su interes del periodo, y un prestamo que ya no se debe no sigue saliendo aunque falten pagos del plan
+  (d.creditos || []).forEach(c => {
+    if (!c || !c.primero || !(c.n > 0) || !(c.A > 0) || !(c.k < c.n)) return;
+    const r = Number(c.r) > 0 ? Number(c.r) : 0;
+    let s = Number.isFinite(c.debe) ? c.debe : null;
+    for (let i = c.k; i < c.n; i++) {
+      const f = fechaPagoCredito(c.primero, c.cada, i); if (!f) break;
+      if (f.slice(0, 7) > mes) break;
+      let monto = c.A, ultimo = i === c.n - 1;
+      if (s !== null) {
+        if (s <= 0.005) break;
+        monto = Math.min(c.A, s * (1 + r)); s = Math.max(0, s * (1 + r) - monto);
+        if (s <= 0.005) ultimo = true;
+      }
+      if (f.slice(0, 7) === mes) comp.push({tipo: 'credito', nombre: String(c.nombre || ''), monto: proyR2(monto), fecha: f, num: i + 1, n: c.n, ultimo});
+    }
+  });
+  (d.tarjetas || []).forEach(t => {
+    (t.meses || []).forEach(it => {
+      const j = proyMesesDif(it.primero, mes);
+      if (j < 0 || j >= it.n) return;
+      const f = mesesCorteDe(mes, it.corte || t.corte);
+      if (f <= hoy) return;   // ya se cargo: esta en lo que debes hoy en la tarjeta
+      comp.push({tipo: 'meses', nombre: String(it.nota || ''), tarjeta: String(t.nombre || ''), monto: proyR2(mesesMonto(it, j + 1) - mesesMonto(it, j)), fecha: f, num: j + 1, n: it.n});
+    });
+    if (t.proxCorte && String(t.proxCorte).slice(0, 7) === mes && Number(t.deuda) > 0.005)
+      tarjetas.push({nombre: String(t.nombre || ''), monto: proyR2(Number(t.deuda)), fecha: String(t.proxCorte)});
+  });
+  comp.sort((a, b) => a.fecha.localeCompare(b.fecha) || b.monto - a.monto);
+  const comprometidoTot = proyR2(comp.reduce((s, x) => s + x.monto, 0));
+  const mp = proyMesesProm(hoy, d.primerDia), n = mp.length;
+  const subsRe = (d.subs || []).map(s => proyNorm(s && s.nombre)).filter(x => x.length >= 3)
+    .map(x => new RegExp('(^|[^a-z0-9])' + x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z0-9])'));
+  let fijo = null, ajustable = null, ingreso = null;
+  if (n) {
+    let f = 0, a = 0, ing = 0;
+    (d.gastos || []).forEach(g => {
+      if (!g || !mp.includes(g.mes)) return;
+      const v = Number(g.consumo); if (!Number.isFinite(v) || v <= 0) return;
+      if (proyEsComprometido(g, subsRe)) return;
+      if (tipoCatDe(g.cat, d.tipos) === 'fija') f += v; else a += v;
+    });
+    (d.ingresos || []).forEach(x => { if (x && mp.includes(x.mes) && Number.isFinite(Number(x.monto))) ing += Number(x.monto); });
+    fijo = proyR2(f / n); ajustable = proyR2(a / n); ingreso = proyR2(ing / n);
+  }
+  const total = proyR2(comprometidoTot + (fijo || 0) + (ajustable || 0));
+  return {mes, comprometido: comp, comprometidoTot, tarjetas, fijo, ajustable, ingreso, mesesProm: mp, total, queda: ingreso === null ? null : proyR2(ingreso - total)};
+}
+// </proyeccion-puras>
 // ── CUENTAS EN OTRA MONEDA (20-oct-2026, sesion 0 del plan) ──────────────────────
 // Cuentas que la persona agrega sola (nombre, moneda, tipo), como en Revolut. Viven en
 // <NS>/cuentasX, APARTE de saldos: una version vieja de la app no las conoce y no las pisa.
@@ -10468,6 +10582,7 @@ function susAsegurarCarga() {
     renderAvisosSus();
     if (typeof movSubActual !== 'undefined' && movSubActual === 'sus') renderSuscripciones();
     if (calVisible()) renderCalendario();
+    refrescar(renderVieneInicio, renderViene);   // (10-dic-2026) lo que viene cuenta las suscripciones
   })();
   return susCargando;
 }
@@ -12385,6 +12500,7 @@ function render() {
   totalesInicio={fisico:totalFisico, tuyo:total, neto, tdc:tdcInicio, listo:true, bolsaPend, bolsaParcial:bolsaPend&&stocksConPrecio>0};
   try { renderDebes(); } catch(e) { console.error('lo que debes',e); }
   try { renderSalud(); } catch(e) { console.error('salud',e); }
+  try { renderVieneInicio(); } catch(e) { console.error('lo que viene',e); }
   refrescar(aplicarVisibilidadFondo);
   // lo apartado se resta POR CUENTA: en Savings reduce 'ahorro', en MXN reduce 'disponible'
   renderDistribucion(sumaGrupo('ahorro',true)+cxTot.ahorro-cxTot.fondoAhorro, nvdaVal, sumaGrupo('disponible',true)+(cxTot.mxn-cxTot.fondo)-(cxTot.ahorro-cxTot.fondoAhorro), tdcDep, posAbiertas.length>0&&!stocksCompleto);
@@ -18481,6 +18597,10 @@ const AYUDA_BASE = [
   {id:'salud', g:'ver', p:'¿Qué es mi salud financiera y por qué dice que puede estar viejo?', donde:'Resumen', ir:'salud', boton:'ir a mi salud financiera',
     r:['Está en el Resumen: hechos con lo que anotaste, cada uno contra una referencia (pagos a préstamos, colchón, ahorro y lo que debes). Se miden con un mes completo.', 'Dice que puede estar viejo si hace más de un mes que no pones al día tus saldos o más de dos semanas que no anotas nada. Se arregla en Inicio, en Actualizar saldos, o guardando el saldo de una cuenta que agregaste.'],
     claves:'salud financiera viejo desactualizado colchon referencia condusef'},
+  // (10-dic-2026, la idea del papa) lo que viene el mes que viene
+  {id:'proyeccion', g:'ver', p:'¿Cuánto voy a gastar el mes que viene?', donde:'Resumen', ir:'proyeccion', boton:'ir a lo que viene',
+    r:['En el Resumen y en una línea de Inicio: lo que ya tienes comprometido el mes que viene (suscripciones, préstamos y compras a meses) y, con tu promedio de tres meses, tus gastos fijos y lo que se puede ajustar. Ves hasta tres meses adelante.', 'Lo comprometido es exacto; lo demás es una estimación. Tu tarjeta sale aparte y no se suma: lo que compraste con ella ya está en tus promedios.'],
+    claves:'proyeccion proyectar proximo siguiente futuro comprometido gastare'},
   {id:'dos-pct', g:'ver', p:'¿Por qué salen dos porcentajes de lo que debo?', donde:'Resumen', ir:'salud', boton:'ir a mi salud financiera',
     r:['En el Resumen, lo que debes suma todo: tarjetas, compras a meses, préstamos y personas. Tu salud financiera y tu manejo del dinero miden lo que debes sin el saldo de tus tarjetas, porque una tarjeta se usa y se paga cada mes; por eso sale otro porcentaje.', 'Los dos son ciertos: el de tu salud financiera dice cuál es cuál.'],
     claves:'porcentaje porcentajes dos distinto diferente debo'},
@@ -18622,6 +18742,10 @@ const AYUDA_DIRECTAS = [[/^(?!.*\b(tarjeta\w*|credito\w*|banco\w*|cajita\w*|fond
   // (revision) exige "gasto" o "categoria" en la frase: "cuenta fija", "sueldo fijo", "tasa fija" o "renta fija" son otra cosa
   [/^(?!.*\b(pago|pagos|suscrip\w*|cobr\w*|mensual\w*|cuenta|cuentas|ingreso\w*|sueldo\w*|nomina|tasa|renta fija|prestamo\w*|credito\w*)\b)(?=.*\b(gasto|gastos|categoria\w*)\b).*\bfij[oa]s?\b/, 'tipo-gasto'],
   [/\bsalud financiera\b|\bpuede estar (viejo|desactualizad\w*)\b/, 'salud'],
+  // (10-dic-2026) anotar un gasto del mes que viene es anotar un gasto (con su fecha), no lo que viene
+  [/^(?=.*\b(anot|registr|apunt)\w*\b)(?=.*\bgastos?\b)(?=.*\b(mes que viene|proximo mes|siguiente mes|mes siguiente)\b)/, 'gasto'],
+  // (10-dic-2026) lo que viene: no si se quiere anotar algo o poner un limite (eso es otra respuesta)
+  [/^(?!.*\b(anot\w*|registr\w*|agreg\w*|limite\w*|tope|meta\w*|corte)\b)(?=.*\b(mes que viene|proximo mes|siguiente mes|mes siguiente|proyeccion\w*|lo que viene)\b)(?=.*\b(gast\w*|pag\w*|sale\w*|salir|cuanto|comprometid\w*|viene|proyeccion\w*)\b)/, 'proyeccion'],
   // (24-nov-2026, Marcela) quitar a una persona (no un movimiento suyo), la razon de un saldo y la calificacion del perfil
   [/^(?!.*\b(movimiento\w*|gasto\w*|pago\w*|prestamo\w*|credito\w*|cuenta|cuentas|tarjeta\w*|meta\w*|categoria\w*)\b)(?=.*\b(quit|borr|elimin|sac)\w*\b)(?=.*\b(persona|personas|deudor\w*)\b)|^(?!.*\b(movimiento\w*|gasto\w*|pago\w*|prestamo\w*|credito\w*)\b).*\b(quit|borr|elimin)\w* a (mi |una |un )?(hermano|hermana|mama|papa|amigo|amiga|primo|prima|tio|tia|hijo|hija|vecino|vecina|novio|novia|esposo|esposa|jefe)\b|\b(quit|borr|elimin|sac)\w* a \w+ de (mis |las |la lista de )?deudas\b/, 'quitar-persona'],
   [/^(?!.*\b(gasto|ingreso|movimiento)\w*\b)(?=.*\b(razon|razones|motivo)\b)(?=.*\b(saldo|saldos|pide|pregunta)\b)/, 'razon-saldo'],
@@ -18803,6 +18927,7 @@ const AYUDA_IR = {
   deuda: () => { showPage('inicio', true); const d = ayEl('total-deuda'); return d && !d.hidden && d.offsetParent !== null ? d : document.querySelector('.total-section'); },
   resumen: () => { showPage('resumen', true); return ayEl('res-periodo-toggle'); },
   salud: () => { showPage('resumen', true); return ayEl('res-salud'); },
+  proyeccion: () => { showPage('resumen', true); proyOffset = 1; refrescar(renderViene); return ayEl('res-proyeccion'); },
   manejo: () => { ayPerfil(); return ayEl('score-panel'); },
   razon: () => { showPage('inicio', true); const d = ayAbrir(ayEl('manuales-btn')); return ayEl('saldos-razon') || d; },
   // (24-nov-2026) abre la tarjeta de la primera persona (como tocarla) y señala su boton; no lo aprieta. Sin personas, el panel de Deudas
@@ -22766,6 +22891,103 @@ function datosDebes() {
   return {tarjetas, tdc, mesesFalta, aPersonas, personas, creditos, credTot, teDeben, teDebenTot:teDeben.reduce((s,p)=>s+p.monto,0), total, resto:(T.tuyo||0)-total,
     seguro:!!T.listo&&datosCargados&&!cargaDesdeCache, bolsaPend:!!T.bolsaPend};
 }
+// ── LO QUE VIENE (10-dic-2026, la idea del papa; plan del 9-dic, parte 1) ──
+// Panel #res-proyeccion en el Resumen (arriba de "a donde se va tu ingreso") y una linea #inicio-proy en Inicio. Cero escrituras.
+// Lo que sale de proyectarMes (<proyeccion-puras>); aqui solo se junta lo de state y se pinta. Mes que se ve: proyOffset (1 = el que
+// viene, hasta PROY_MAX), en memoria
+let proyOffset = 1;
+function proyMesKey(off) { const n = new Date(), d = new Date(n.getFullYear(), n.getMonth() + off, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+function datosProyeccion() {
+  const hoy = hoyLocal();
+  const movs = [...(state.gastos || []), ...(state.ingresos || [])].filter(movValido).map(m => diaLocalMov(m.fecha)).filter(k => k && k <= hoy).sort();
+  const tarjetas = [['tarjeta', CORTE_TJ, state.tarjetaDeuda], ['tarjetaRev', CORTE_TJREV, state.revTdcDeuda]]
+    .filter(([id, , dd]) => !ctaApagada(id) || Math.abs(Number(dd) || 0) > 0.005 || (mesesDe(id) || []).length)
+    .map(([id, corte, dd]) => ({nombre: CUENTAS[id] || 'tarjeta', corte, proxCorte: proxCorteKey(corte), deuda: Number(dd) || 0, meses: mesesDe(id) || []}));
+  return {hoy, primerDia: movs[0] || '', tipos: (state.clasif || {}).tiposCat || {},
+    gastos: (state.gastos || []).filter(movValido).map(g => ({mes: mesLocalDe(g.fecha), cat: g.cat, consumo: montoConsumo(g), credito: g.credito || '',
+      suscripcion: typeof g.suscripcion === 'string' ? g.suscripcion : '', meses: g.meses || '', nota: g.nota || ''})),
+    ingresos: (state.ingresos || []).filter(movValido).map(i => ({mes: mesLocalDe(i.fecha), monto: i.monto})),
+    subs: (state.suscripciones || []).map(s => ({nombre: s.nombre, monto: s.monto, dia: s.dia, activa: s.activa})),
+    creditos: Object.keys(state.creditos || {}).map(id => { const e = estadoCredito(id); return e && !e.error ? {nombre: e.c.nombre, primero: e.c.primero, cada: e.c.cada, n: e.plan.n, k: e.k, A: e.plan.A, r: e.plan.r, debe: e.debe} : null; }).filter(Boolean),
+    tarjetas};
+}
+// con la copia local (o sin datos del servidor) lo comprometido si, los promedios no: pueden faltar meses enteros
+function proyeccionDe(off) {
+  const d = datosProyeccion(), seguro = datosCargados && !cargaDesdeCache;
+  if (!seguro) { d.gastos = []; d.ingresos = []; d.primerDia = ''; }
+  return Object.assign(proyectarMes(d, proyMesKey(off)), {seguro});
+}
+const proyMesTxt = ym => MESES[+ym.slice(5, 7) - 1] + (ym.slice(0, 4) !== String(new Date().getFullYear()) ? ' ' + ym.slice(0, 4) : '');
+const proyMesesTxt = l => { const n = l.map(ym => MESES[+ym.slice(5, 7) - 1]); return n.length > 1 ? n.slice(0, -1).join(', ') + ' y ' + n[n.length - 1] : (n[0] || ''); };
+function renderViene() {
+  const el = document.getElementById('res-proyeccion'); if (!el) return;
+  if (!datosCargados) { el.innerHTML = '<div class="empty-state">cargando…</div>'; return; }
+  const p = proyeccionDe(proyOffset), mesT = proyMesTxt(p.mes);
+  const fila = (cat, meta, monto, cls) => '<div class="item-row proy-fila' + (cls ? ' ' + cls : '') + '"><div>' + cat + (meta ? '<div class="item-meta proy-t">' + meta + '</div>' : '') + '</div><div class="proy-m">' + monto + '</div></div>';
+  let h = '<div class="month-selector proy-nav"><button type="button" class="month-nav" aria-label="mes anterior" id="proy-prev" onclick="cambiarProyMes(-1)"' + (proyOffset <= 1 ? ' disabled' : '') + '>&#8249;</button>'
+    + '<div class="month-label" id="proy-label" tabindex="-1" aria-live="polite">' + escapeHtml(MESES[+p.mes.slice(5, 7) - 1] + ' ' + p.mes.slice(0, 4)) + '</div>'
+    + '<button type="button" class="month-nav" aria-label="mes siguiente" id="proy-next" onclick="cambiarProyMes(1)"' + (proyOffset >= PROY_MAX ? ' disabled' : '') + '>&#8250;</button></div>';
+  if (!p.seguro) h += '<div class="item-meta proy-t proy-aviso">copia local, sin confirmar: los promedios salen cuando vuelva la señal</div>';
+  const conProm = p.fijo !== null;
+  h += '<div class="proy-total"><div class="s-label proy-t">' + (conProm ? 'en ' + escapeHtml(mesT) + ' vas a gastar unos' : 'en ' + escapeHtml(mesT) + ' ya tienes comprometidos') + '</div>'
+    + '<div class="proy-num" id="proy-total">' + fmt(p.total) + '</div>'
+    + '<div class="item-meta proy-t">' + (conProm ? 'lo comprometido es exacto; lo demás es tu promedio de ' + escapeHtml(proyMesesTxt(p.mesesProm)) + ', así que es una estimación' : (p.seguro ? 'aún no hay meses completos para promediar: por ahora solo cuenta lo comprometido' : '')) + '</div></div>';
+  // 1. ya comprometido
+  h += '<div class="proy-sec"><div class="item-row proy-cab"><div><div class="item-cat proy-t">ya comprometido</div></div><div class="proy-m">' + fmt(p.comprometidoTot) + '</div></div>';
+  if (!susCargadas) h += '<div class="item-meta proy-t">' + (susAsegurarCarga() ? 'cargando tus suscripciones…' : 'no pude cargar tus suscripciones: puede faltar lo que toca de ellas') + '</div>';
+  if (!p.comprometido.length) h += '<div class="item-meta proy-t proy-vacio">nada anotado que toque este mes: ni suscripciones, ni pagos de préstamos, ni compras a meses</div>';
+  p.comprometido.forEach(x => {
+    const dia = diaCorto(x.fecha);
+    if (x.tipo === 'sus') h += fila('<div class="item-cat">' + escapeHtml(x.nombre) + '</div>', 'suscripción · ' + escapeHtml(dia), fmt(x.monto));
+    else if (x.tipo === 'credito') h += fila('<div class="item-cat">' + escapeHtml(x.nombre) + '</div>', (x.ultimo ? 'último pago' : 'pago ' + x.num + ' de ' + x.n) + ' de tu préstamo · ' + escapeHtml(dia), fmt(x.monto));
+    else h += fila('<div class="item-cat">' + escapeHtml(x.nombre || 'compra a meses') + '</div>', 'a meses con ' + escapeHtml(x.tarjeta) + ' · ' + x.num + ' de ' + x.n + ' · entra en el corte del ' + escapeHtml(dia), fmt(x.monto));
+  });
+  h += '</div>';
+  // 2 y 3. por tu promedio
+  if (conProm) {
+    h += '<div class="proy-sec">' + fila('<div class="item-cat proy-t">gastos fijos, por tu promedio</div>', 'lo que marcaste como fijo: renta, colegiaturas, salud… · estimado', fmt(p.fijo))
+      + fila('<div class="item-cat proy-t">lo que se puede ajustar, si gastas como siempre</div>', 'comida, transporte, salidas… · estimado', fmt(p.ajustable)) + '</div>';
+    // 4. lo que suele entrar
+    const ya = c2(p.comprometidoTot + p.fijo);
+    let res;
+    if (!(p.ingreso > 0.005)) res = 'no anotaste ingresos en ' + escapeHtml(proyMesesTxt(p.mesesProm)) + ': no hay con qué comparar';
+    else if (p.queda >= -0.005) res = 'si gastas como siempre, te quedarían unos ' + fmt(p.queda);
+    else if (p.ingreso >= ya - 0.005) res = 'lo comprometido y lo fijo son ' + fmt(ya) + ' y lo que suele entrar, ' + fmt(p.ingreso) + ': te quedan unos ' + fmt(c2(p.ingreso - ya)) + ' para lo que se puede ajustar, que suele ser ' + fmt(p.ajustable);
+    else res = 'lo comprometido y lo fijo son ' + fmt(ya) + '; lo que suele entrar, ' + fmt(p.ingreso) + '. Lo que se puede ajustar (' + fmt(p.ajustable) + ' si gastas como siempre) es donde tienes margen';
+    h += '<div class="proy-sec proy-entra">' + fila('<div class="item-cat proy-t">lo que suele entrar</div>', 'tu promedio de ' + escapeHtml(proyMesesTxt(p.mesesProm)) + ' · estimado', fmt(p.ingreso))
+      + '<p class="proy-res proy-t" id="proy-res">' + res + '</p></div>';
+  }
+  // la tarjeta, aparte
+  p.tarjetas.forEach(t => { h += '<div class="proy-tdc proy-t">aparte: el ' + escapeHtml(diaCorto(t.fecha)) + ' cierra tu ' + escapeHtml(t.nombre) + ' y hoy debes ' + fmt(t.monto)
+    + '. No se suma arriba: lo que compraste con ella ya está en tus promedios</div>'; });
+  h += '<div class="item-meta proy-t proy-pie">es una estimación con lo que anotaste: nada se registra solo</div>';
+  el.innerHTML = h;
+}
+function renderVieneInicio() {
+  const el = document.getElementById('inicio-proy'); if (!el) return;
+  if (!datosCargados || cargaDesdeCache) { el.hidden = true; return; }
+  if (!susCargadas) { susAsegurarCarga(); el.hidden = true; return; }   // sin las suscripciones la cifra saldria baja y parecería firme
+  const p = proyeccionDe(1);
+  if (!(p.total > 0.005)) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = '<span class="proy-ini-t"><span class="proy-t">' + (p.fijo !== null ? 'el mes que viene vas a gastar unos ' + fmt(p.total) : 'el mes que viene ya tienes comprometidos ' + fmt(p.total)) + '</span>'
+    + (p.fijo !== null && p.comprometidoTot > 0.005 ? '<span class="item-meta proy-t">' + fmt(p.comprometidoTot) + ' ya comprometidos · toca para ver de dónde sale</span>' : '<span class="item-meta proy-t">toca para ver de dónde sale</span>') + '</span>'
+    + '<span class="proy-ini-chev" aria-hidden="true">&#8250;</span>';
+}
+window.cambiarProyMes = function(dlt) { proyOffset = Math.min(PROY_MAX, Math.max(1, proyOffset + dlt)); renderViene();
+  // el panel se repinta entero y el foco cae a body: va al boton de la misma direccion o, si quedo apagado, a la etiqueta del mes
+  const b = document.getElementById(dlt < 0 ? 'proy-prev' : 'proy-next'), t = (b && !b.disabled) ? b : document.getElementById('proy-label');
+  if (t) try { t.focus({preventScroll: true}); } catch (e) {}
+};
+window.irProyeccion = function() {
+  proyOffset = 1; showPage('resumen', true);
+  refrescar(renderViene);
+  const t = document.getElementById('proy-title'); if (!t || t.offsetParent === null) return;
+  // justo debajo de las barras fijas (nav y pestañas), como inicioAnotar
+  const barras = (document.querySelector('nav')?.offsetHeight || 0) + (document.querySelector('.tabs')?.offsetHeight || 0);
+  window.scrollBy(0, t.getBoundingClientRect().top - barras - 8);
+  try { t.focus({preventScroll: true}); } catch (e) {}   // el titulo lleva tabindex=-1: el lector de pantalla empieza ahi
+};
 // ── TU SALUD FINANCIERA (20-nov-2026, tanda 5) ──
 // Solo hechos con lo que la app sabe, cada uno contra una referencia que se nombra; ninguna orden y ningun numero unico que
 // esconda de donde sale. Y lo mas importante: que tan al dia esta, porque si la persona no anota o no pone al dia sus saldos,
@@ -22933,6 +23155,7 @@ function renderResumen() {
   document.getElementById('res-pie-ingresos').innerHTML=pieChart(sortedI);
   document.getElementById('resumen-ingresos-cats').innerHTML=sortedI.length?sortedI.map(([cat,amt])=>`<div class="resumen-bar${catsAbiertas.has('i|'+cat)?' abierta':''}" data-k="i|${escapeHtml(cat)}" onclick="toggleCatDesglose(this,event)" title="ver los movimientos de esta categoría"><div class="bar-header" role="button" tabindex="0"><span class="bar-label">${escapeHtml(cat)} <span class="bar-n">${ingresos.filter(i=>i.cat===cat).length}</span></span><span class="bar-amt pos">${fmt(amt)}<span class="bar-chev">&#9662;</span></span></div><div class="bar-track"><div class="bar-fill bar-fill-green" style="width:${(amt/maxI*100).toFixed(1)}%"></div></div>${desgloseCatHTML(ingresos.filter(i=>i.cat===cat),'pos',catsAbiertas.has('i|'+cat))}</div>`).join(''):'<div class="empty-state">sin ingresos en este periodo</div>';
 
+  try { renderViene(); } catch (e) { console.error('lo que viene', e); }
   try { renderRecortar(start, end, state.resPeriodo); } catch (e) { console.error('recortar', e); }
   renderRendimientos(start, end, balance, abonos);
   renderUtilidades(start, end);
